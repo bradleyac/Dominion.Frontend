@@ -3,20 +3,18 @@
   height: 100%;
   width: 100%;
   display: grid;
-  grid-template: "board board board board resources tray" 3fr "play-area play-area play-area play-area play-area play-area" 1fr "player player player player player player" max-content / 1fr 1fr 1fr 1fr max-content max-content;
+  grid-template: "misc misc board board board board board" 4fr "play-area play-area play-area play-area play-area play-area play-area" 3fr "player player player player player player player" 3fr / 1fr 1fr 1fr 1fr 1fr 1fr 1fr;
   align-items: start;
   justify-content: center;
   justify-items: center;
   --icon-width: 2.5em;
-  /* 
-  @media (max-aspect-ratio: .6) {
-    grid-template: "board board board board board board" 1.5fr ". . . . resources tray" max-content "play-area play-area play-area play-area play-area play-area" 1fr "player player player player player player" max-content / 1fr 1fr 1fr 1fr max-content max-content;
-  } */
-}
+  overflow: hidden;
+  padding: 3px;
+  gap: .5em;
 
-.gameActive {
-  /* --background: linear-gradient(225deg, oklch(.8 .1 345 / .125), oklch(.8 .4 345 / .15)); */
-  /* background: var(--background); */
+  >* {
+    box-shadow: 0 0 1px 1px black;
+  }
 }
 
 .overlay {
@@ -46,6 +44,8 @@
   width: 100%;
   height: 100%;
   border: var(--layout-border);
+  overflow: hidden;
+  padding: 3px;
 }
 
 .player {
@@ -53,6 +53,7 @@
   height: 100%;
   width: 100%;
   border: var(--layout-border);
+  overflow: hidden;
 }
 
 .loading {
@@ -70,6 +71,8 @@
   width: 100%;
   position: relative;
   border: var(--layout-border);
+  overflow: hidden;
+  padding: 3px;
 }
 
 .prompt {
@@ -82,22 +85,25 @@
   justify-content: center;
 }
 
-.resources {
-  grid-area: resources;
-  height: 100%;
-  width: 100%;
+.misc {
+  grid-area: misc;
   display: flex;
-  align-items: end;
-  border: var(--layout-border);
-  padding-right: .5em;
+  flex-direction: column;
+  position: relative;
+  gap: .5em;
+  width: 100%;
+  height: 100%;
+  padding-top: 1em;
+  overflow: hidden;
+  padding: 2px;
+  margin: -2px;
 }
 
 .tray {
-  grid-area: tray;
   display: flex;
-  align-items: end;
-  z-index: 2;
-  gap: .5em;
+  position: absolute;
+  width: 100%;
+  z-index: 10;
 }
 
 .gameControls {

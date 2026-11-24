@@ -1,9 +1,9 @@
 import { JSX } from "react";
-import { SupplyPile } from "../cardPiles/SupplyPile";
-import styles from "./Board.module.css";
-import { selectKingdomCards } from "../game/gameSlice";
 import { useAppSelector } from "../../app/hooks";
 import { gridAreaMap } from "../card/cards";
+import { SupplyPile } from "../cardPiles/SupplyPile";
+import { selectKingdomCards } from "../game/gameSlice";
+import styles from "./Board.module.css";
 
 export const Board = (): JSX.Element => {
   const kingdomCards = useAppSelector(selectKingdomCards)!;
@@ -23,7 +23,6 @@ export const Board = (): JSX.Element => {
       cardPile={cardPile}
       key={cardPile.cardId}
       gridArea={`pile${i + 1}`}
-      isCompact={false}
     />
   ))}
   </>);

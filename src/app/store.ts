@@ -1,13 +1,14 @@
 import type { Action, ThunkAction } from "@reduxjs/toolkit";
 import { combineSlices, configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
-import { gameSlice } from "../features/game/gameSlice";
-import { cardsSlice } from "../features/card/cardsSlice";
 import { authSlice } from "../features/auth/authSlice";
+import { cardsSlice } from "../features/card/cardsSlice";
+import { gameSlice } from "../features/game/gameSlice";
+import { menusSlice } from "../features/menus/menusSlice";
 
 // `combineSlices` automatically combines the reducers using
 // their `reducerPath`s, therefore we no longer need to call `combineReducers`.
-const rootReducer = combineSlices(gameSlice, cardsSlice, authSlice);
+const rootReducer = combineSlices(gameSlice, cardsSlice, authSlice, menusSlice);
 // Infer the `RootState` type from the root reducer
 export type RootState = ReturnType<typeof rootReducer>;
 

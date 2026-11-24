@@ -10,22 +10,10 @@
   position: relative;
   place-self: end;
   margin-right: .25em;
-  /* border: 2px solid fuchsia; */
 }
 
 .active {
   box-shadow: var(--indicator-shadow);
-}
-
-.playerName {
-  position: absolute;
-  left: 0;
-  top: -2em;
-  grid-area: hand;
-  z-index: 2;
-  font-size: .75em;
-  padding: 0.25em;
-  border-radius: .5em;
 }
 
 .hand {

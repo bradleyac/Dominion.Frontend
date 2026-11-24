@@ -1,16 +1,16 @@
 import { JSX } from "react";
+import { useAppSelector } from "../../app/hooks";
+import { groupCards } from "../../app/utils";
+import { selectPlayerId } from "../auth/authSlice";
+import { Card } from "../card/Card";
+import { Deck, Discard } from "../cardPiles/CardPile";
 import {
   CardInstance,
   selectActivePlayer,
   selectHand,
   selectSelectedCards,
 } from "../game/gameSlice";
-import { Card } from "../card/Card";
 import styles from "./Player.module.css";
-import { useAppSelector } from "../../app/hooks";
-import { selectPlayerId } from "../auth/authSlice";
-import { groupCards } from "../../app/utils";
-import { Deck, Discard } from "../cardPiles/CardPile";
 
 
 export const Hand = ({ hand }: { hand: CardInstance[] }): JSX.Element => {
@@ -43,7 +43,6 @@ export const Player = (): JSX.Element => {
     <div
       className={styles.hud}
     >
-      <div className={`${styles.playerName} ${isActive && styles.active}`}>{myName}</div>
       <Hand hand={hand} />
       <div className={styles.deck}>
         <Deck />

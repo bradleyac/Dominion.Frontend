@@ -1,9 +1,9 @@
 import { PropsWithChildren, useState } from "react";
 import { createPortal } from "react-dom";
-import styles from "./Modal.module.css";
 import { DraggableFrame } from "../draggableFrame/DraggableFrame";
+import styles from "./Modal.module.css";
 
-export type IconType = "Kingdom" | "History" | "Info" | "Leave" | "Undo" | "EndTurn" | "EndPhase" | "Coins" | "Actions" | "Buys" | "Cleanup" | "Ellipsis" | "Triangle" | "Eye";
+export type IconType = "Kingdom" | "History" | "Info" | "Leave" | "Undo" | "EndTurn" | "EndPhase" | "Coins" | "Coffers" | "Actions" | "Villagers" | "Buys" | "Cleanup" | "Ellipsis" | "Triangle" | "Eye";
 
 export const ToggleableIconButton = ({ icon, title, toggled, onClick, animation }: { icon: IconType, title: string, toggled: boolean, onClick: () => void, animation: "flip" | "rotate" }) => {
   const rotateClass = animation === "flip" ? styles.flip : styles.rotate;
@@ -18,6 +18,13 @@ export const IconButton = ({ icon, title, lit, onClick, disabled = false }: { ic
   return (
     <button disabled={disabled} className={`${styles.iconButton} icon icon${icon} ${lit && styles.lit}`} title={title} onClick={onClick}>
     </button>
+  );
+}
+
+export const Icon = ({ icon, title }: { icon: IconType, title: string }) => {
+  return (
+    <i className={`${styles.iconButton} iconSmall icon${icon}`} title={title}>
+    </i>
   );
 }
 

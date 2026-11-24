@@ -62,6 +62,7 @@ body {
   --color: oklch(95% 0.04 310);
   --button-color: oklch(from var(--color) l c h);
   --icon-width: 1.5em;
+  --icon-small-width: 1em;
   --shadow-depth: .25em;
   --shadow-color: oklch(17.30% 0.0000 0);
   --indicator-shadow:
@@ -118,6 +119,18 @@ body {
   box-shadow: 0 0 1px 1px black;
 }
 
+.iconSmall {
+  aspect-ratio: 1 / 1;
+  width: var(--icon-small-width);
+  /* border: .0125em solid transparent; */
+  /* background-size: 75%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: var(--icon-color); */
+  /* border-radius: .5em; */
+  /* box-shadow: 0 0 1px 1px black; */
+}
+
 button.icon:hover:not(:disabled) {
   background-color: oklch(from var(--icon-color) calc(l + .1) c h);
 }
@@ -171,15 +184,26 @@ button.icon:hover:not(:disabled) {
 }
 
 .iconActions {
-  background-image: url("/icons/gear.svg");
+  /* background-image: url("/icons/gear.svg"); */
+  background-image: url("/icons/cog.svg");
+}
+
+.iconVillagers {
+  background-image: url("/icons/cog_plus.svg");
 }
 
 .iconBuys {
-  background-image: url("/icons/buy.svg");
+  /* background-image: url("/icons/buy.svg"); */
+  background-image: url("/icons/pay-money.svg");
 }
 
 .iconCoins {
-  background-image: url("/icons/coins.svg");
+  /* background-image: url("/icons/coins.svg"); */
+  background-image: url("/icons/two-coins.svg");
+}
+
+.iconCoffers {
+  background-image: url("/icons/two-coins_plus.svg");
 }
 
 .iconLogOut {

@@ -1,27 +1,29 @@
 import { JSX, useContext, useEffect } from "react";
-import { Board } from "../board/Board";
-import { SignalrContext } from "../../app/signalrContext";
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { selectActive, selectActiveChoice, selectGameId, selectGameResult, updateState } from "./gameSlice";
-import { GameContext } from "./gameContext";
 import { DndProvider } from "react-dnd";
 import { HTML5Backend } from "react-dnd-html5-backend";
 import { TouchBackend } from "react-dnd-touch-backend";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { SignalrContext } from "../../app/signalrContext";
+import { Board } from "../board/Board";
+import { GameContext } from "./gameContext";
+import { selectActive, selectActiveChoice, selectGameId, selectGameResult, updateState } from "./gameSlice";
 
-import styles from "./Game.module.css";
 import { isTouchDevice } from "../../app/utils";
-import { Tray } from "../tray/Tray";
-import { GameControls } from "../gameControls/GameControls";
-import { Player } from "../player/Player";
-import { Choice } from "../choice/Choice";
-import { PlayArea } from "../playArea/PlayArea";
-import { PrivateReveal, Reveal } from "../reveal/Reveal";
-import { Categorize } from "../choice/Categorize";
 import { Arrange } from "../choice/Arrange";
+import { Categorize } from "../choice/Categorize";
+import { Choice } from "../choice/Choice";
 import { React } from "../choice/React";
+import { GameControls } from "../gameControls/GameControls";
+import { selectTrayOpen } from "../menus/menusSlice";
+import { Tray } from "../menus/Tray";
+import { TrayButton } from "../menus/TrayButton";
+import { PersistentModal } from "../modal/Modal";
+import { PlayArea } from "../playArea/PlayArea";
+import { Player } from "../player/Player";
 import { Resources } from "../resources/Resources";
 import { Result } from "../result/Result";
-import { PersistentModal } from "../modal/Modal";
+import { PrivateReveal, Reveal } from "../reveal/Reveal";
+import styles from "./Game.module.css";
 
 export const Game = ({
   gameId,
@@ -40,6 +42,8 @@ export const Game = ({
   const gameResult = useAppSelector(selectGameResult);
   const activeChoice = useAppSelector(selectActiveChoice);
   const active = useAppSelector(selectActive);
+
+  const trayOpen = useAppSelector(selectTrayOpen);
   // const activePlayerId = useAppSelector(selectActivePlayer);
   // const currentPlayerId = useAppSelector(selectCurrentPlayer);
 
@@ -73,17 +77,17 @@ export const Game = ({
             <Board />
           </div>
 
-
-          <div className={styles.tray}>
-            <Tray leaveGame={leaveGame} />
+          <div className={styles.misc}>
+            <TrayButton />
+            {trayOpen &&
+              <div className={styles.tray}>
+                <Tray leaveGame={leaveGame} />
+              </div>}
+            <Resources />
           </div>
 
           <div className={styles.playArea}>
             <PlayArea />
-          </div>
-
-          <div className={styles.resources}>
-            <Resources />
           </div>
 
           <div className={styles.player}>

@@ -9,7 +9,7 @@ export default defineConfig({
 
   server: {
     open: true,
-    allowedHosts: ["6505392edbeb.ngrok-free.app"],
+    allowedHosts: ["eb34-2600-6c64-7840-2a66-79c6-1979-3ad7-1cc0.ngrok-free.app"],
   },
 
   test: {
