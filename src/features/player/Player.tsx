@@ -1,15 +1,13 @@
 import { JSX } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { groupCards } from "../../app/utils";
-import { selectPlayerId } from "../auth/authSlice";
 import { Card } from "../card/Card";
 import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { Deck, Discard } from "../cardPiles/CardPile";
 import {
   CardInstance,
-  selectActivePlayer,
   selectHand,
-  selectSelectedCards,
+  selectSelectedCards
 } from "../game/gameSlice";
 import styles from "./Player.module.css";
 
@@ -37,9 +35,6 @@ export const Hand = ({ hand }: { hand: CardInstance[] }): JSX.Element => {
 
 export const Player = (): JSX.Element => {
   const hand = useAppSelector(selectHand);
-  const myName = useAppSelector(selectPlayerId);
-  const activePlayer = useAppSelector(selectActivePlayer);
-  const isActive = activePlayer === myName;
 
   const { boxRef, cardWidthStyle } = useDynamicCardWidth(1.75);
   const { boxRef: deckRef, cardWidthStyle: deckWidthStyle } = useDynamicCardWidth(3.5);
