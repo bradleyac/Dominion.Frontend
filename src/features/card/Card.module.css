@@ -3,7 +3,7 @@
   align-items: center;
   width: auto;
   height: max-content;
-  border-radius: 0.5em;
+  border-radius: 0.25rem;
   position: relative;
 }
 
@@ -14,54 +14,45 @@
   justify-content: center;
   aspect-ratio: 59 / 93;
   background-color: #f0f0f0;
-  border-radius: 0.25em;
+  border-radius: 0.25rem;
 
   background-size: cover;
   background-repeat: no-repeat;
   border: none;
 
   width: var(--card-width);
-
-  --card-default-shadow: 0 0 1px 1px black, -.05em .1em .1em black;
-  box-shadow: var(--card-default-shadow);
   transition: opacity 0.25s ease;
   --highlight-blur-radius: 0;
-  --highlight-radius: .125em;
+  --highlight-radius: .125rem;
 }
 
 .highlightedBuy {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) oklch(85.45% 0.15 100);
 }
 
 .highlightedPlayThenBuy {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) oklch(85.45% 0.15 150);
 }
 
 .highlightedPlay {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) oklch(85.45% 0.15 200);
 }
 
 .highlightedDiscard {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) #dd00d0;
 }
 
 .highlightedSelect {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) #64b4ff;
 }
 
 .highlightedSelected {
   box-shadow:
-    var(--card-default-shadow),
     0 0 var(--highlight-blur-radius) var(--highlight-radius) oklch(85.45% 0.25 100);
 }
 
@@ -84,9 +75,9 @@ div[draggable="true"] .dimmed {
   align-self: end;
   background-size: cover;
   background-repeat: no-repeat;
-  border-radius: 0.25em;
+  border-radius: 0.25rem;
   background-position-y: 96%;
-  box-shadow: 0 -.05em .1em var(--shadow-color);
+  box-shadow: 0 -.05rem .1rem var(--shadow-color);
 }
 
 .cardFront {
@@ -95,13 +86,12 @@ div[draggable="true"] .dimmed {
 }
 
 .remaining {
-  font-size: .7em;
   box-sizing: content-box;
   grid-area: card-bottom;
   background-color: var(--bg-color);
   font-weight: 300;
-  border-radius: .25em;
-  width: 1em;
+  border-radius: .25rem;
+  width: 1.5rem;
   aspect-ratio: 1 / 1;
   align-content: center;
   align-self: end;

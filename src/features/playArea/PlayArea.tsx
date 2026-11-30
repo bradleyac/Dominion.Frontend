@@ -1,17 +1,16 @@
 import { JSX, useState } from "react";
-import { CardInstance, selectInPlay } from "../game/gameSlice";
-import { Card } from "../card/Card";
-import styles from "./PlayArea.module.css";
 import { useAppSelector } from "../../app/hooks";
 import { groupAdjacentCards } from "../../app/utils";
+import { Card } from "../card/Card";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
+import { CardInstance, selectInPlay } from "../game/gameSlice";
+import styles from "./PlayArea.module.css";
 
 export const PlayArea = (): JSX.Element => {
   const inPlay = useAppSelector(selectInPlay);
   const [stacked, setStacked] = useState(true);
 
-  if (inPlay.length === 0) {
-    return <></>;
-  }
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2);
 
   const groupedCards = groupAdjacentCards(inPlay);
 
@@ -27,7 +26,7 @@ export const PlayArea = (): JSX.Element => {
   ));
 
   return (
-    <div className={styles.playArea} onClick={() => setStacked(stacked => !stacked)}>
+    <div ref={boxRef} className={styles.playArea} style={cardWidthStyle} onClick={() => setStacked(stacked => !stacked)}>
       <div className={`${styles.inPlay} ${stacked && styles.stacked}`}>{cards}</div>
     </div>
   );

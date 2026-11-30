@@ -1,14 +1,14 @@
 .container {
-  width: 22em;
+  width: 22rem;
   height: fit-content;
   display: grid;
   grid-template: "name name" "turn phase" "players players" 1fr / 1fr 1fr;
-  padding: 0 1em 1em 1em;
-  gap: 1em;
-  justify-self: end;
+  padding: 0 1rem 1rem 1rem;
+  gap: 1rem;
+  place-self: center;
   background-color: var(--lighter-background);
   box-shadow: 0 0 var(--shadow-depth) 1px var(--shadow-color);
-  border-radius: 0 0 .25em .25em;
+  border-radius: .25rem;
 }
 
 .name {
@@ -20,12 +20,12 @@
   grid-area: players;
   display: flex;
   flex-direction: column;
-  gap: 1em;
+  gap: 1rem;
 }
 
 .player {
   text-align: left;
-  padding: .5em;
+  padding: .5rem;
   box-shadow: 0 0 var(--shadow-depth) 1px var(--shadow-color);
 }
 

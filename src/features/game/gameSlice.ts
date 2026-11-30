@@ -251,6 +251,8 @@ export const gameSlice = createAppSlice({
     selectInPlay: (state) => state.gameState.me.play,
     selectPrivateReveal: (state) => state.gameState.me.privateReveal,
     selectResources: (state) => state.gameState.me.resources,
+    selectCurrentPlayerResources: (state) => [state.gameState.me, ...state.gameState.opponents]
+      .find(player => player.playerId === state.gameState.turnState.currentTurnPlayerId)!.resources,
     selectHandValue: state => state.gameState.me.playAllTreasuresValue,
     selectLog: (state) => state.gameState.log.messages,
     selectCardClickAction: (
@@ -335,6 +337,7 @@ export const {
   selectInPlay,
   selectPrivateReveal,
   selectResources,
+  selectCurrentPlayerResources,
   selectHandValue,
   selectLog,
   selectCardClickAction,

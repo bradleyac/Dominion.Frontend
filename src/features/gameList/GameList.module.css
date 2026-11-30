@@ -1,31 +1,35 @@
-.gameList {
+.container {
+  display: flex;
   height: 100%;
+  width: 100dvw;
+  flex-direction: column;
+  overflow-y: scroll;
+}
+
+.gameList {
   width: 100dvw;
   display: flex;
   flex-direction: column;
-  gap: 1em;
-  margin: 0;
-  padding: 1em;
-  overflow-y: scroll;
-  font-size: .7em;
+  gap: 1rem;
+  padding: 1rem;
 }
 
 .buttons {
   display: flex;
   flex-direction: row;
   justify-content: center;
-  gap: 1em;
+  gap: 1rem;
 }
 
 .listings {
   width: 100%;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: 17em;
-  grid-template-rows: 11em;
-  gap: 1em;
+  grid-auto-columns: 17rem;
+  grid-template-rows: 11rem;
+  gap: 1rem;
   overflow: scroll hidden;
-  padding: .5em 0 .5em 0;
+  padding: .5rem 0 .5rem 0;
 }
 
 .gameListing {
@@ -33,10 +37,10 @@
   width: 100%;
   display: grid;
   grid-template: "name abandon" auto "players players" 1fr / 1fr auto;
-  gap: 1em;
-  padding: 1em;
+  gap: 1rem;
+  padding: 1rem;
   background-color: var(--lighter-background);
-  border-radius: 0.5em;
+  border-radius: 0.5rem;
   overflow: hidden;
   align-items: center;
 
@@ -49,7 +53,7 @@
   height: 100%;
   width: 100%;
   background-color: var(--lighter-background);
-  border-radius: 0.5em;
+  border-radius: 0.5rem;
   place-items: center;
   place-content: center;
 }
@@ -59,7 +63,7 @@
   grid-area: players;
   display: flex;
   flex-direction: column;
-  gap: .5em;
+  gap: .5rem;
 }
 
 .playerEntry {
@@ -67,7 +71,7 @@
   grid-auto-flow: column;
   grid-auto-columns: auto 1fr;
   justify-items: start;
-  gap: .5em;
+  gap: .5rem;
 }
 
 .active {
@@ -76,26 +80,6 @@
 
 .name {
   grid-area: name;
-}
-
-.player:nth-of-type(1) {
-  grid-area: player1;
-}
-
-.player:nth-of-type(2) {
-  grid-area: player2;
-}
-
-.player:nth-of-type(3) {
-  grid-area: player3;
-}
-
-.player:nth-of-type(4) {
-  grid-area: player4;
-}
-
-.enter {
-  grid-area: enter;
 }
 
 .abandon {
@@ -117,7 +101,7 @@
   position: absolute;
   width: 0;
   animation: breathe 8s infinite alternate ease-in-out;
-  box-shadow: 0 0 .06em .06em white;
+  box-shadow: 0 0 .06rem .06rem white;
   border-radius: 50%;
   z-index: -1;
 }

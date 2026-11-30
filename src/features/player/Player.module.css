@@ -1,15 +1,16 @@
 .hud {
   display: grid;
-  grid-template: "hand discard deck" 1fr / 1fr var(--card-width) var(--card-width);
-  row-gap: .125em;
-  width: calc(100% - .25em);
-  height: max-content;
-  column-gap: 1em;
+  grid-template: "hand deck-discard" 1fr / 1fr calc(var(--card-width) * .6);
+  row-gap: .125rem;
+  width: 100%;
+  height: 100%;
+  column-gap: .5rem;
   align-items: end;
   justify-items: start;
   position: relative;
   place-self: end;
-  margin-right: .25em;
+  margin-right: .25rem;
+  overflow: hidden;
 }
 
 .active {
@@ -23,7 +24,7 @@
   grid-auto-flow: column;
   grid-auto-columns: var(--card-width);
   grid-template-rows: 1fr;
-  gap: .35em;
+  gap: .35rem;
   width: 100%;
   justify-content: start;
   overflow-x: scroll;
@@ -32,6 +33,15 @@
   justify-self: start;
   align-self: end;
   padding: .125em
+}
+
+.deckDiscard {
+  grid-area: deck-discard;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template: "deck" 1fr "discard" 1fr / 1fr;
+  padding-bottom: 5px;
 }
 
 .deck {

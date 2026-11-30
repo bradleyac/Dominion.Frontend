@@ -1,6 +1,7 @@
 import { JSX } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { gridAreaMap } from "../card/cards";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { SupplyPile } from "../cardPiles/SupplyPile";
 import { selectKingdomCards } from "../game/gameSlice";
 import styles from "./Board.module.css";
@@ -27,13 +28,16 @@ export const Board = (): JSX.Element => {
   ))}
   </>);
 
+  const { boxRef: defaultsBoxRef, cardWidthStyle: defaultsCardWidthStyle } = useDynamicCardWidth(5);
+  const { boxRef: nonDefaultsBoxRef, cardWidthStyle: nonDefaultsCardWidthStyle } = useDynamicCardWidth(2.2);
+
   return (
     <div className={styles.container}>
       <div className={styles.board}>
-        <div className={styles.defaults}>
+        <div ref={defaultsBoxRef} className={styles.defaults} style={defaultsCardWidthStyle}>
           {defaultPiles}
         </div>
-        <div className={styles.nonDefaults}>
+        <div ref={nonDefaultsBoxRef} className={styles.nonDefaults} style={nonDefaultsCardWidthStyle}>
           {nonDefaultPiles}
         </div>
       </div>

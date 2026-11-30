@@ -1,15 +1,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Provider } from "react-redux";
-import { store } from "./app/store";
-import "./index.css";
 import {
   AuthProvider,
   TAuthConfig,
+  TRefreshTokenExpiredEvent,
 } from "react-oauth2-code-pkce";
+import { Provider } from "react-redux";
 import { HashRouter, Route, Routes } from "react-router";
-import { Landing } from "./features/landing/Landing";
+import { store } from "./app/store";
 import { GameList } from "./features/gameList/GameList";
+import { Landing } from "./features/landing/Landing";
+import "./index.css";
 
 // Google requires a client_secret here even for the authorization code flow with PKCE, which is specifically for public clients which cannot store secrets.
 // Apparently this is fine, and we just need to include it. It's just not really a secret. PKCE is still what's making this secure. This is just for Google.
@@ -22,16 +23,16 @@ const authConfig: TAuthConfig = {
   scope: "openid profile email",
   extraTokenParameters: {
     client_secret: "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",
-    access_type: "offline"
   },
   extraAuthParameters: {
-    prompt: "select_account"
+    access_type: "offline",
+    prompt: "consent"
   },
   decodeToken: false,
   autoLogin: false,
   storage: "session",
   refreshTokenExpiresIn: 86400, // 24 hours
-  // onRefreshTokenExpire: (event: TRefreshTokenExpiredEvent) => event.logIn(),
+  onRefreshTokenExpire: (event: TRefreshTokenExpiredEvent) => event.logIn(),
 };
 
 const container = document.getElementById("root");

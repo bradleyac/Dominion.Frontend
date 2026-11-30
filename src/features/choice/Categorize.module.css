@@ -5,19 +5,19 @@
   justify-items: center;
   display: grid;
   grid-template: "left default right" 1fr / auto auto auto;
-  gap: .5em;
+  gap: .5rem;
   overflow: hidden;
 }
 
 .zone {
-  padding: .5em 0 0 0;
+  padding: .5rem 0 0 0;
   display: grid;
   grid-template: "category" auto "cards" 1fr / 1fr;
-  gap: .5em;
+  gap: .5rem;
   align-items: center;
   width: max-content;
-  min-width: calc(var(--card-width) + 2em + 2px);
-  border-radius: 0.25em;
+  min-width: calc(var(--card-width) + 2rem + 2px);
+  border-radius: 0.25rem;
   background-color: oklch(from var(--lighter-background) calc(l + .1) c h);
 }
 
@@ -46,6 +46,6 @@
   grid-area: cards;
   display: flex;
   flex-direction: row;
-  gap: .3em;
-  margin: 0 1em 1em 1em;
+  gap: .3rem;
+  margin: 0 1rem 1rem 1rem;
 }

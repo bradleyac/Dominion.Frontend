@@ -4,8 +4,8 @@
   background-repeat: no-repeat;
   border: none;
   box-shadow: none;
-  width: var(--icon-width);
-  height: var(--icon-width);
+  aspect-ratio: 1;
+  width: 2.75rem;
   align-self: center;
   justify-self: start;
 }
@@ -13,9 +13,9 @@
 .handle {
   height: min-content;
   background-color: var(--lighter-background);
-  border-radius: .25em .25em 0 0;
+  border-radius: .25rem .25rem 0 0;
   touch-action: none;
-  margin-bottom: -.125em;
+  margin-bottom: -.125rem;
   display: grid;
   z-index: 2;
 }
@@ -26,8 +26,9 @@
   z-index: 1000;
   display: grid;
   transform-origin: 50% 50%;
-  border-radius: .25em;
+  border-radius: .25rem;
   box-shadow: 0 0 var(--shadow-depth) var(--shadow-color);
+  max-width: 80%;
 
   &.hidden {
     box-shadow: none;
@@ -55,17 +56,17 @@
   &.visible {
     .eye {
       background-color: var(--icon-color);
-      border-radius: .25em 0;
+      border-radius: .25rem 0;
     }
   }
 }
 
 @keyframes pulse {
   from {
-    box-shadow: 0 0 var(--highlight-radius) .03125em var(--icon-highlight-color);
+    box-shadow: 0 0 var(--highlight-radius) .03125rem var(--icon-highlight-color);
   }
 
   to {
-    box-shadow: 0 0 var(--highlight-radius) .0625em var(--icon-highlight-color);
+    box-shadow: 0 0 var(--highlight-radius) .0625rem var(--icon-highlight-color);
   }
 }

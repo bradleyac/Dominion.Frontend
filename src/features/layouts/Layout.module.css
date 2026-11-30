@@ -2,21 +2,21 @@
   width: 100dvw;
   height: 100dvh;
   display: grid;
-  grid-template-rows: 3em 1fr;
+  grid-template-rows: 3rem 1fr;
 }
 
 .userChrome {
   width: 100%;
   background-color: var(--lighter-background);
-  padding: .5em;
+  padding: .5rem;
   display: flex;
   flex-direction: row;
   justify-items: end;
   align-items: center;
   place-content: end;
   position: fixed;
-  height: 3em;
-  gap: 1em;
+  height: 3rem;
+  gap: 1rem;
   grid-row: 1;
 }
 

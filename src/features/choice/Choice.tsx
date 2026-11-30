@@ -1,6 +1,8 @@
 import { JSX, useContext, useEffect } from "react";
-import { GameContext } from "../game/gameContext";
+import { useAppSelector } from "../../app/hooks";
 import { SignalrContext } from "../../app/signalrContext";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
+import { GameContext } from "../game/gameContext";
 import {
   PlayerSelectChoice,
   selectActiveChoice,
@@ -12,7 +14,6 @@ import {
   selectMyPlayerId,
   selectSelectedCards,
 } from "../game/gameSlice";
-import { useAppSelector } from "../../app/hooks";
 import styles from "./Choice.module.css";
 
 export const Choice = (): JSX.Element => {
@@ -50,6 +51,8 @@ export const Choice = (): JSX.Element => {
     }
   }, [activeChoice, filterSatisfied, gameId, selectedCards])
 
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(1.2);
+
   if (!activeChoice) {
     if (playerId === currentPlayer && activePlayer !== currentPlayer) {
       return (
@@ -64,7 +67,7 @@ export const Choice = (): JSX.Element => {
 
 
   return (
-    <div className={styles.choice}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.choice}>
       <div className={styles.prompt}>{activeChoice.prompt}</div>
       <div className={styles.actions}>
         {filterSatisfied && activeChoice.$type === "select" && (

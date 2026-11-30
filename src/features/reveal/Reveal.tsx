@@ -1,5 +1,8 @@
 import { JSX } from "react";
-import styles from "./Reveal.module.css";
+import { useAppSelector } from "../../app/hooks";
+import { groupCards } from "../../app/utils";
+import { Card } from "../card/Card";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import {
   PlayerSelectChoice,
   selectActiveChoice,
@@ -7,11 +10,11 @@ import {
   selectReveal,
   selectSelectedCards,
 } from "../game/gameSlice";
-import { useAppSelector } from "../../app/hooks";
-import { Card } from "../card/Card";
-import { groupCards } from "../../app/utils";
+import styles from "./Reveal.module.css";
 
 export const Reveal = (): JSX.Element => {
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2);
+
   const reveal = useAppSelector(selectReveal);
   const selectedCards = useAppSelector(selectSelectedCards);
   const choice = useAppSelector(selectActiveChoice);
@@ -39,7 +42,7 @@ export const Reveal = (): JSX.Element => {
   });
 
   return (
-    <div className={styles.reveal}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.reveal}>
       <div className={styles.title}>Revealed Cards</div>
       <div className={styles.revealedCards}>{mappedCards}</div>
     </div>
@@ -47,6 +50,8 @@ export const Reveal = (): JSX.Element => {
 };
 
 export const PrivateReveal = (): JSX.Element => {
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2);
+
   const privateReveal = useAppSelector(selectPrivateReveal);
   const selectedCards = useAppSelector(selectSelectedCards);
   const choice = useAppSelector(selectActiveChoice);
@@ -74,7 +79,7 @@ export const PrivateReveal = (): JSX.Element => {
   });
 
   return (
-    <div className={styles.reveal}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.reveal}>
       <div className={styles.title}>Privately Revealed Cards</div>
       <div className={styles.revealedCards}>{mappedCards}</div>
     </div>

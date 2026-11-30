@@ -14,11 +14,11 @@
   justify-items: center;
   display: flex;
   flex-direction: row;
-  gap: .3em;
+  gap: .3rem;
   position: relative;
-  border-radius: 0.5em;
+  border-radius: 0.5rem;
   background-color: oklch(from var(--lighter-background) calc(l + .1) c h);
-  padding: 1em;
+  padding: 1rem;
 }
 
 .cards::before {
@@ -35,5 +35,5 @@
 
 .zone {
   box-shadow: 0 0 1px 1px black;
-  border-radius: 0.5em;
+  border-radius: 0.5rem;
 }

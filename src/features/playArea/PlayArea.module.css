@@ -1,15 +1,15 @@
 .playArea {
-  font-size: .7em;
   display: grid;
   grid-template: "in-play" 1fr / 1fr;
   width: 100%;
 
   height: 100%;
   align-self: end;
-  gap: 1em;
-  padding: .25em;
+  gap: 1rem;
+  padding: .25rem;
   align-items: center;
   justify-items: center;
+  overflow-x: scroll;
 }
 
 .inPlay {
@@ -18,15 +18,11 @@
   grid-auto-flow: column;
   grid-auto-columns: auto;
   grid-template-rows: 1fr;
-  gap: .25em;
-
-  &.stacked {
-    font-size: var(--font-size);
-  }
+  gap: .25rem;
 }
 
 .inPlay.stacked>*:nth-child(n - 1)>* {
-  margin-left: -3em;
+  margin-left: -3rem;
 }
 
 .title {

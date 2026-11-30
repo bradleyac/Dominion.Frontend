@@ -1,6 +1,9 @@
 import { JSX, PropsWithChildren, useEffect, useState } from "react";
-import styles from "./Categorize.module.css";
+import { useDrop } from "react-dnd";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { DraggableCard } from "../card/Card";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
+import { CardPayload, ItemTypes } from "../dnd/types";
 import {
   CardCategorizations,
   cardCategorized,
@@ -10,9 +13,7 @@ import {
   selectCategorizations,
   selectPrivateReveal,
 } from "../game/gameSlice";
-import { DraggableCard } from "../card/Card";
-import { CardPayload, ItemTypes } from "../dnd/types";
-import { useDrop } from "react-dnd";
+import styles from "./Categorize.module.css";
 
 export const Categorize = (): JSX.Element => {
   const choice = useAppSelector(selectActiveChoice);
@@ -37,6 +38,8 @@ export const CategorizeImpl = ({
   choice: PlayerCategorizeChoice;
   cards: CardInstance[];
 }): JSX.Element => {
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2);
+
   const [categorized, setCategorized] = useState<CardCategorizations>(
     cards.reduce((acc, c) => {
       acc[c.instanceId] = choice.defaultCategory;
@@ -67,7 +70,7 @@ export const CategorizeImpl = ({
   }
 
   return (
-    <div className={styles.categorize}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.categorize}>
       {choice.categories.map((category) => (
         <CategoryZone
           key={category}

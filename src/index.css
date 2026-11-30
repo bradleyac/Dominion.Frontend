@@ -17,9 +17,9 @@ button {
   background-color: var(--button-bg-color);
   color: var(--button-color);
   border: none;
-  border-radius: 1em;
-  box-shadow: 0 0 1px 1px var(--icon-highlight-color), -.05em .1em .1em black;
-  padding: 0.5em;
+  border-radius: 1rem;
+  box-shadow: 0 0 1px 1px var(--icon-highlight-color), -.05rem .1rem .1rem black;
+  padding: 0.5rem;
   font-size: var(--font-size);
   width: max-content;
 
@@ -50,20 +50,19 @@ body {
 }
 
 #root {
-  --card-width: 4.25em;
-  --highlight-radius: 0.1em;
+  --card-width: 4.25rem;
+  --highlight-radius: 0.1rem;
   --highlight-blur-radius: 0;
   --bg-color: oklch(24.995% 0.00302 16.842);
   --lighter-background: oklch(.45 .08 320 / 1);
   --interaction-gradient: linear-gradient(45deg, oklch(.3 .1 0 / 1), oklch(.3 .1 90 / 1));
   --icon-color: oklch(60% 0.13 301.8);
   --icon-highlight-color: oklch(80% .2 301.8);
+  --icon-width: 4rem;
   --button-bg-color: oklch(.4 0.1 310);
   --color: oklch(95% 0.04 310);
   --button-color: oklch(from var(--color) l c h);
-  --icon-width: 1.5em;
-  --icon-small-width: 1em;
-  --shadow-depth: .25em;
+  --shadow-depth: .25rem;
   --shadow-color: oklch(17.30% 0.0000 0);
   --indicator-shadow:
     0 0 var(--highlight-blur-radius) var(--highlight-radius) var(--icon-highlight-color);
@@ -73,8 +72,8 @@ body {
   grid-template: "root" 1fr / 1fr;
   place-items: center;
   place-content: center;
-  text-shadow: -.05em .1em .1em black;
-  padding: .25em;
+  text-shadow: -.05rem .1rem .1rem black;
+  padding: .25rem;
   text-align: center;
   overflow: hidden;
   font-size: var(--font-size);
@@ -90,11 +89,7 @@ body {
   height: 100dvh;
   width: 100dvw;
 
-  --font-size: calc(3.6dvh);
-
-  @media (max-aspect-ratio: 1.28) {
-    --font-size: calc(3.6dvw / 1.28);
-  }
+  font-size: 24px;
 
   >* {
     grid-area: root;
@@ -109,26 +104,25 @@ body {
 
 .icon {
   aspect-ratio: 1 / 1;
-  width: var(--icon-width);
-  border: .25em solid transparent;
+  width: 4rem;
+  border: .25rem solid transparent;
   background-size: 75%;
   background-position: center;
   background-repeat: no-repeat;
   background-color: var(--icon-color);
-  border-radius: .5em;
+  border-radius: .5rem;
   box-shadow: 0 0 1px 1px black;
 }
 
 .iconSmall {
   aspect-ratio: 1 / 1;
-  width: var(--icon-small-width);
-  /* border: .0125em solid transparent; */
-  /* background-size: 75%;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: var(--icon-color); */
-  /* border-radius: .5em; */
-  /* box-shadow: 0 0 1px 1px black; */
+  width: 2.75rem;
+}
+
+.iconTiny {
+  aspect-ratio: 1;
+  width: 1.5rem;
+  background-size: 100%;
 }
 
 button.icon:hover:not(:disabled) {
@@ -195,6 +189,7 @@ button.icon:hover:not(:disabled) {
 .iconBuys {
   /* background-image: url("/icons/buy.svg"); */
   background-image: url("/icons/pay-money.svg");
+  transform: rotateY(180deg);
 }
 
 .iconCoins {

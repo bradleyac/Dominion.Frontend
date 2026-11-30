@@ -3,6 +3,7 @@ import { useAppSelector } from "../../app/hooks";
 import { groupCards } from "../../app/utils";
 import { selectPlayerId } from "../auth/authSlice";
 import { Card } from "../card/Card";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { Deck, Discard } from "../cardPiles/CardPile";
 import {
   CardInstance,
@@ -39,16 +40,22 @@ export const Player = (): JSX.Element => {
   const myName = useAppSelector(selectPlayerId);
   const activePlayer = useAppSelector(selectActivePlayer);
   const isActive = activePlayer === myName;
+
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(1.75);
+  const { boxRef: deckRef, cardWidthStyle: deckWidthStyle } = useDynamicCardWidth(3.5);
+
   return (
-    <div
+    <div ref={boxRef} style={cardWidthStyle}
       className={styles.hud}
     >
       <Hand hand={hand} />
-      <div className={styles.deck}>
-        <Deck />
-      </div>
-      <div className={styles.discard}>
-        <Discard />
+      <div ref={deckRef} style={deckWidthStyle} className={styles.deckDiscard}>
+        <div className={styles.discard}>
+          <Discard />
+        </div>
+        <div className={styles.deck}>
+          <Deck />
+        </div>
       </div>
     </div >
   );

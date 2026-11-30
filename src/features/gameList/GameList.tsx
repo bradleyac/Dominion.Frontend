@@ -1,13 +1,13 @@
 import { JSX, PropsWithChildren, useEffect, useState } from "react";
-import { Game } from "../game/Game";
-import { SignalrContext } from "../../app/signalrContext";
+import { useNavigate } from "react-router";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { SignalrContext } from "../../app/signalrContext";
+import { useSignalr } from "../../app/useSignalr";
 import {
   selectIsAuthenticated,
   selectPlayerId,
 } from "../auth/authSlice";
-import { useNavigate } from "react-router";
-import { useSignalr } from "../../app/useSignalr";
+import { Game } from "../game/Game";
 import { clearGame, updateState } from "../game/gameSlice";
 import styles from "./GameList.module.css";
 
@@ -135,7 +135,7 @@ export const GameList = (): JSX.Element => {
   if (!ready) {
     return (<div className={styles.waiting}>
       <p>Waiting for server...</p>
-    </div>);
+    </div>)
   }
 
   const hasNextGame =
@@ -154,33 +154,35 @@ export const GameList = (): JSX.Element => {
       />
     </SignalrContext>
   ) : (
-    <div className={styles.gameList}>
-      <h1>Your Games</h1>
-      <div className={styles.listings}>
-        <NewGameListing createGame={createGame} />
-        {myGames.map((game) => (
-          <GameListing
-            game={game}
-            key={game.gameId}
-            inGame={true}
-            playerId={playerId!}
-            joinGame={() => setGameId(game.gameId)}
-            abandonGame={() => abandonGame(game.gameId)}
-          />
-        ))}
-      </div>
-      <h1>Other Games</h1>
-      <div className={styles.listings}>
-        {joinableGames.map((game) => (
-          <GameListing
-            game={game}
-            key={game.gameId}
-            inGame={false}
-            playerId={playerId!}
-            joinGame={() => joinGame(game.gameId)}
-            abandonGame={() => abandonGame(game.gameId)}
-          />
-        ))}
+    <div className={styles.container}>
+      <div className={styles.gameList}>
+        <h1>Your Games</h1>
+        <div className={styles.listings}>
+          <NewGameListing createGame={createGame} />
+          {myGames.map((game) => (
+            <GameListing
+              game={game}
+              key={game.gameId}
+              inGame={true}
+              playerId={playerId!}
+              joinGame={() => setGameId(game.gameId)}
+              abandonGame={() => abandonGame(game.gameId)}
+            />
+          ))}
+        </div>
+        <h1>Other Games</h1>
+        <div className={styles.listings}>
+          {joinableGames.map((game) => (
+            <GameListing
+              game={game}
+              key={game.gameId}
+              inGame={false}
+              playerId={playerId!}
+              joinGame={() => joinGame(game.gameId)}
+              abandonGame={() => abandonGame(game.gameId)}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -212,7 +214,7 @@ const GameListing = ({
           </PlayerEntry>
         ))}
       </div>
-      {inGame && <button title="Abandon Game" className={`${styles.abandon} icon iconClose`} onClick={e => { e.stopPropagation(); abandonGame(); }}></button>}
+      {inGame && <button title="Abandon Game" className={`${styles.abandon} icon iconTiny iconClose`} onClick={e => { e.stopPropagation(); abandonGame(); }}></button>}
     </div>
   );
 };
@@ -223,11 +225,11 @@ const NewGameListing = ({
   createGame: () => void;
 }): JSX.Element => <div className={styles.emptyListing}>
     <button title="New Game" className={`${styles.enter} icon iconAdd`} onClick={createGame}></button>
-  </div>;
+  </div>
 
 const PlayerEntry = ({
   children,
 }: PropsWithChildren<{
-}>): JSX.Element | null => <div className={styles.playerEntry}><PlayerIcon />{children}</div>;
+}>): JSX.Element | null => <div className={styles.playerEntry}><PlayerIcon />{children}</div>
 
-const PlayerIcon = () => <span className="icon iconUser"></span>;
+const PlayerIcon = () => <span className="icon iconTiny iconUser"></span>

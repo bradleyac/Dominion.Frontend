@@ -3,12 +3,12 @@
 
   align-items: center;
   justify-content: center;
-  width: 100%;
+  width: var(--card-width);
   aspect-ratio: 59 / 93;
   place-self: end;
   position: relative;
-  perspective: 100em;
-  perspective-origin: -7em 15em;
+  perspective: 100rem;
+  perspective-origin: -7rem 15rem;
 
   * {
     transform-style: preserve-3d;
@@ -30,22 +30,22 @@
   place-items: center;
   place-content: center;
   background-color: rgb(from var(--bg-color) r g b / 1);
-  border-radius: .25em;
-  width: 1.25em;
-  height: 1.25em;
+  border-radius: .25rem;
+  width: 1.5rem;
+  aspect-ratio: 1 / 1;
   box-shadow: 0 0 1px 1px black;
 }
 
 .layer {
   place-self: center;
-  --layer-offset: .2em;
+  --layer-offset: .2rem;
   width: 100%;
   background-color: white;
   --n: calc(var(--i) / var(--layers-count));
   transform: translateZ(calc(var(--i) * var(--layer-offset)));
   box-shadow: 0 0 0px .5px black;
   aspect-ratio: 59 / 93;
-  border-radius: .25em;
+  border-radius: .75rem;
 
   &:last-of-type {
     background-image: var(--imgUrl);

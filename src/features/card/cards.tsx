@@ -44,6 +44,13 @@ export type CardData = {
 export const cards: EntityState<CardData, number> = {
   ids: [...Array(34).map((_, index) => index + 1)],
   entities: {
+    0: {
+      id: 0,
+      name: "CardBack",
+      imgSrc: "/card-images/card-back.png",
+      cost: 0,
+      types: []
+    },
     1: {
       id: 1,
       name: "Village",

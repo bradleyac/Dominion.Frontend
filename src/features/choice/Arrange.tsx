@@ -1,5 +1,9 @@
 import { JSX, PropsWithChildren, useEffect } from "react";
+import { useDrop } from "react-dnd";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { DraggableCard } from "../card/Card";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
+import { CardPayload, ItemTypes } from "../dnd/types";
 import {
   CardInstance,
   cardsArranged,
@@ -8,10 +12,7 @@ import {
   selectArrangedCards,
   selectPrivateReveal,
 } from "../game/gameSlice";
-import { DraggableCard } from "../card/Card";
 import styles from "./Arrange.module.css";
-import { useDrop } from "react-dnd";
-import { CardPayload, ItemTypes } from "../dnd/types";
 
 export const Arrange = (): JSX.Element => {
   const choice = useAppSelector(selectActiveChoice);
@@ -32,6 +33,8 @@ export const ArrangeImpl = ({
   choice: PlayerArrangeChoice;
   cards: CardInstance[];
 }): JSX.Element => {
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2);
+
   const dispatch = useAppDispatch();
   const arranged = useAppSelector(selectArrangedCards);
 
@@ -50,7 +53,7 @@ export const ArrangeImpl = ({
   }
 
   return (
-    <div className={styles.arrange}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.arrange}>
       <div className={styles.cards}>
         {arranged.map((cardInstance, index) => (
           <IndexedZone key={index} index={index} arrangeCallback={setCardIndex}>

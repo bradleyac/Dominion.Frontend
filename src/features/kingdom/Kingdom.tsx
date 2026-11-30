@@ -1,11 +1,12 @@
+import { useAppSelector } from "../../app/hooks";
+import { Card } from "../card/Card";
 import {
   selectNonDefaultKingdomCardIds,
 } from "../game/gameSlice";
-import { useAppSelector } from "../../app/hooks";
-import { Card } from "../card/Card";
 
-import styles from "./Kingdom.module.css";
+import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { ModalButton } from "../modal/Modal";
+import styles from "./Kingdom.module.css";
 
 export const KingdomButton = () => (<ModalButton icon="Kingdom" title="View Kingdom Cards">
   <Kingdom />
@@ -13,9 +14,10 @@ export const KingdomButton = () => (<ModalButton icon="Kingdom" title="View King
 
 export const Kingdom = () => {
   const kingdomCards = useAppSelector(selectNonDefaultKingdomCardIds);
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(4);
 
   return (
-    <div className={styles.kingdom}>
+    <div ref={boxRef} style={cardWidthStyle} className={styles.kingdom}>
       <h1>Kingdom Cards</h1>
       <div className={styles.cards} onClick={e => e.stopPropagation()}>
         {kingdomCards.map((cardId, i) => (

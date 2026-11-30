@@ -14,7 +14,7 @@ import { Categorize } from "../choice/Categorize";
 import { Choice } from "../choice/Choice";
 import { React } from "../choice/React";
 import { GameControls } from "../gameControls/GameControls";
-import { selectTrayOpen } from "../menus/menusSlice";
+import { selectTrayOpen, setTrayOpen } from "../menus/menusSlice";
 import { Tray } from "../menus/Tray";
 import { TrayButton } from "../menus/TrayButton";
 import { PersistentModal } from "../modal/Modal";
@@ -47,12 +47,13 @@ export const Game = ({
   // const activePlayerId = useAppSelector(selectActivePlayer);
   // const currentPlayerId = useAppSelector(selectCurrentPlayer);
 
-  useEffect(() => {
-    const root = document.getElementById("root");
-    if (root && root.requestFullscreen) {
-      root?.requestFullscreen().catch(console.log);
-    }
-  }, [gameId])
+  /// Don't really want this most of the time, TBH.
+  // useEffect(() => {
+  //   const root = document.getElementById("root");
+  //   if (root && root.requestFullscreen) {
+  //     root?.requestFullscreen().catch(console.log);
+  //   }
+  // }, [gameId])
 
   useEffect(() => {
     connector?.retrieveGameState(gameId).then((state) => {
@@ -69,7 +70,8 @@ export const Game = ({
   const backendForDnd = isTouchDevice() ? TouchBackend : HTML5Backend;
 
   return (
-    <div className={`${styles.game} ${active && styles.gameActive}`}>
+    <div className={`${styles.game} ${active && styles.gameActive}`}
+      onClick={() => trayOpen && dispatch(setTrayOpen(false))}>
       <DndProvider backend={backendForDnd}>
         <GameContext value={{ gameId }}>
 
@@ -78,11 +80,13 @@ export const Game = ({
           </div>
 
           <div className={styles.misc}>
-            <TrayButton />
-            {trayOpen &&
-              <div className={styles.tray}>
-                <Tray leaveGame={leaveGame} />
-              </div>}
+            <div className={styles.trayArea}>
+              <TrayButton />
+              {trayOpen &&
+                <div className={styles.tray} onClick={e => e.stopPropagation()}>
+                  <Tray leaveGame={leaveGame} />
+                </div>}
+            </div>
             <Resources />
           </div>
 

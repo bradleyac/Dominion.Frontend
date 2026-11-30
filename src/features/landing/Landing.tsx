@@ -1,13 +1,13 @@
 import { useContext, useEffect } from "react";
-import styles from "./Landing.module.css";
+import { AuthContext, IAuthContext } from "react-oauth2-code-pkce";
+import { useNavigate } from "react-router";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import {
   selectIsAuthenticated,
   userLoggedIn,
   userLoggedOut,
 } from "../auth/authSlice";
-import { AuthContext, IAuthContext } from "react-oauth2-code-pkce";
-import { useNavigate } from "react-router";
+import styles from "./Landing.module.css";
 
 export const Landing = () => {
   const dispatch = useAppDispatch();

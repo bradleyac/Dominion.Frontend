@@ -1,10 +1,9 @@
 .reveal {
   display: grid;
   grid-template: "title" auto "cards" 1fr / 1fr;
-  width: max-content;
   align-self: end;
   justify-self: center;
-  gap: .25em;
+  gap: .25rem;
   align-items: center;
   justify-items: center;
   z-index: 1;
@@ -17,9 +16,9 @@
   grid-auto-flow: column;
   grid-auto-columns: min-content;
   grid-template-rows: 1fr;
-  gap: .5em;
+  gap: .5rem;
   overflow-x: scroll;
-  padding: .25em;
+  padding: .25rem;
   justify-content: center;
   width: 100%;
 }

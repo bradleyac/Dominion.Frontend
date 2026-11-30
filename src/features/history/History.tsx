@@ -1,9 +1,8 @@
 import { JSX, useEffect, useRef, useState } from "react";
-import { selectLog } from "../game/gameSlice";
 import { useAppSelector } from "../../app/hooks";
-import styles from "./History.module.css";
+import { selectLog } from "../game/gameSlice";
 import { ModalButton } from "../modal/Modal";
-import { DraggableFrame } from "../draggableFrame/DraggableFrame";
+import styles from "./History.module.css";
 
 export const HistoryButton = () => (<ModalButton icon="History" title="View Game History">
   <History />
@@ -30,18 +29,16 @@ export const History = (): JSX.Element => {
   }, [log]);
 
   return (
-    <DraggableFrame>
-      <div className={styles.log}>
-        History
-        {scrolledTop && <div className={styles.scrolledTop}>^</div>}
-        <div ref={logRef} className={`${styles.messages}`} onScroll={onScroll}>
-          {log?.map((message, i) => (
-            <p key={i} className={message.includes("turn") ? styles.turnMarker : ""}>{message}</p>
-          ))}
-          <div ref={messagesEndRef} />
-        </div>
-        {scrolledBottom && <div className={styles.scrolledBottom}>^</div>}
+    <div className={styles.log} onClick={e => e.stopPropagation()}>
+      History
+      {scrolledTop && <div className={styles.scrolledTop}>^</div>}
+      <div ref={logRef} className={`${styles.messages}`} onScroll={onScroll}>
+        {log?.map((message, i) => (
+          <p key={i} className={message.includes("turn") ? styles.turnMarker : ""}>{message}</p>
+        ))}
+        <div ref={messagesEndRef} />
       </div>
-    </DraggableFrame>
+      {scrolledBottom && <div className={styles.scrolledBottom}>^</div>}
+    </div>
   );
 };
