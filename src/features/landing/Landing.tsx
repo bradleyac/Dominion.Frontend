@@ -7,6 +7,7 @@ import {
   userLoggedIn,
   userLoggedOut,
 } from "../auth/authSlice";
+import { useReadyCheck } from "../networkStatus/useReadyCheck";
 import styles from "./Landing.module.css";
 
 export const Landing = () => {
@@ -16,9 +17,9 @@ export const Landing = () => {
     useContext<IAuthContext>(AuthContext);
   const email = (idTokenData as any)?.email;
   const name = (idTokenData as any)?.name;
+  const ready = useReadyCheck();
 
   useEffect(() => {
-    console.log([idToken, email, name]);
     if (idToken && email && name) {
       dispatch(userLoggedIn({ email, name }));
     }
@@ -33,14 +34,23 @@ export const Landing = () => {
   return (
     <div className={styles.landing}>
       <h1>Dominion</h1>
-      {authStatus ? (
-        <LogOutView logOut={logOut} name={name} />
-      ) : (
-        <LogInView logIn={logIn} />
-      )}
+      {!ready ? <ServerWarmupView /> :
+        (authStatus ? (
+          <LogOutView logOut={logOut} name={name} />
+        ) : (
+          <LogInView logIn={logIn} />
+        ))}
     </div>
   );
 };
+
+const ServerWarmupView = () => {
+  return (
+    <>
+      <h2>Waiting for server to start...</h2>
+    </>
+  );
+}
 
 const LogInView = ({ logIn }: { logIn: () => void }) => {
   return (

@@ -321,6 +321,188 @@ export const cards: EntityState<CardData, number> = {
       cost: 4,
       types: ["Action", "Reaction", "Attack"],
     },
+    38: {
+      id: 38,
+      name: "Harem",
+      imgSrc: "/card-images/harem.jpg",
+      cost: 6,
+      types: ["Treasure", "Victory"]
+    },
+    39: {
+      id: 39,
+      name: "Baron",
+      imgSrc: "/card-images/baron.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    40: {
+      id: 40,
+      name: "Steward",
+      imgSrc: "/card-images/steward.jpg",
+      cost: 3,
+      types: ["Action"]
+    },
+    41: {
+      id: 41,
+      name: "Secret Passage",
+      imgSrc: "/card-images/secret-passage.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    42: {
+      id: 42,
+      name: "Minion",
+      imgSrc: "/card-images/minion.jpg",
+      cost: 5,
+      types: ["Action", "Attack"]
+    },
+    43: {
+      id: 43,
+      name: "Swindler",
+      imgSrc: "/card-images/swindler.jpg",
+      cost: 3,
+      types: ["Action", "Attack"]
+    },
+    44: {
+      id: 44,
+      name: "Courtier",
+      imgSrc: "/card-images/courtier.jpg",
+      cost: 5,
+      types: ["Action"]
+    },
+    45: {
+      id: 45,
+      name: "Bridge",
+      imgSrc: "/card-images/bridge.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    46: {
+      id: 46,
+      name: "Mill",
+      imgSrc: "/card-images/mill.jpg",
+      cost: 4,
+      types: ["Action", "Victory"]
+    },
+    47: {
+      id: 47,
+      name: "Wishing Well",
+      imgSrc: "/card-images/wishing-well.jpg",
+      cost: 3,
+      types: ["Action"]
+    },
+    48: {
+      id: 48,
+      name: "Conspirator",
+      imgSrc: "/card-images/conspirator.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    49: {
+      id: 49,
+      name: "Duke",
+      imgSrc: "/card-images/duke.jpg",
+      cost: 5,
+      types: ["Victory"]
+    },
+    50: {
+      id: 50,
+      name: "Upgrade",
+      imgSrc: "/card-images/upgrade.jpg",
+      cost: 5,
+      types: ["Action"]
+    },
+    51: {
+      id: 51,
+      name: "Trading Post",
+      imgSrc: "/card-images/trading-post.jpg",
+      cost: 5,
+      types: ["Action"]
+    },
+    52: {
+      id: 52,
+      name: "Diplomat",
+      imgSrc: "/card-images/diplomat.jpg",
+      cost: 4,
+      types: ["Action", "Reaction"]
+    },
+    53: {
+      id: 53,
+      name: "Shanty Town",
+      imgSrc: "/card-images/shanty-town.jpg",
+      cost: 3,
+      types: ["Action"]
+    },
+    54: {
+      id: 54,
+      name: "Ironworks",
+      imgSrc: "/card-images/ironworks.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    55: {
+      id: 55,
+      name: "Replace",
+      imgSrc: "/card-images/replace.jpg",
+      cost: 5,
+      types: ["Action", "Attack"]
+    },
+    56: {
+      id: 56,
+      name: "Torturer",
+      imgSrc: "/card-images/torturer.jpg",
+      cost: 5,
+      types: ["Action", "Attack"]
+    },
+    57: {
+      id: 57,
+      name: "Masquerade",
+      imgSrc: "/card-images/masquerade.jpg",
+      cost: 3,
+      types: ["Action"]
+    },
+    58: {
+      id: 58,
+      name: "Patrol",
+      imgSrc: "/card-images/patrol.jpg",
+      cost: 5,
+      types: ["Action"]
+    },
+    59: {
+      id: 59,
+      name: "Courtyard",
+      imgSrc: "/card-images/courtyard.jpg",
+      cost: 2,
+      types: ["Action"]
+    },
+    60: {
+      id: 60,
+      name: "Mining Village",
+      imgSrc: "/card-images/mining-village.jpg",
+      cost: 4,
+      types: ["Action"]
+    },
+    61: {
+      id: 61,
+      name: "Pawn",
+      imgSrc: "/card-images/pawn.jpg",
+      cost: 2,
+      types: ["Action"]
+    },
+    62: {
+      id: 62,
+      name: "Lurker",
+      imgSrc: "/card-images/lurker.jpg",
+      cost: 2,
+      types: ["Action"]
+    },
+    63: {
+      id: 63,
+      name: "Nobles",
+      imgSrc: "/card-images/nobles.jpg",
+      cost: 6,
+      types: ["Action", "Victory"]
+    }
   },
 };
 

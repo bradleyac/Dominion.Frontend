@@ -67,9 +67,8 @@ body {
   --indicator-shadow:
     0 0 var(--highlight-blur-radius) var(--highlight-radius) var(--icon-highlight-color);
 
-  display: grid;
+  display: flex;
   /* background: var(--bg); */
-  grid-template: "root" 1fr / 1fr;
   place-items: center;
   place-content: center;
   text-shadow: -.05rem .1rem .1rem black;
@@ -90,10 +89,6 @@ body {
   width: 100dvw;
 
   font-size: 24px;
-
-  >* {
-    grid-area: root;
-  }
 }
 
 ::selection {
