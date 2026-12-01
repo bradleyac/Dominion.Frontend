@@ -11,19 +11,15 @@ import { store } from "./app/store";
 import { GameList } from "./features/gameList/GameList";
 import { Landing } from "./features/landing/Landing";
 import "./index.css";
+const URL = import.meta.env.VITE_API_URL;
 
-// Google requires a client_secret here even for the authorization code flow with PKCE, which is specifically for public clients which cannot store secrets.
-// Apparently this is fine, and we just need to include it. It's just not really a secret. PKCE is still what's making this secure. This is just for Google.
 const authConfig: TAuthConfig = {
   clientId:
     "515082896158-m9qtkkba1tviq45ou8p5r83a86qoltgs.apps.googleusercontent.com",
   authorizationEndpoint: "https://accounts.google.com/o/oauth2/v2/auth",
-  tokenEndpoint: "https://oauth2.googleapis.com/token",
+  tokenEndpoint: `${URL}/auth/token`,
   redirectUri: `${window.location.protocol}//${window.location.host}`,
   scope: "openid profile email",
-  extraTokenParameters: {
-    client_secret: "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",
-  },
   extraAuthParameters: {
     access_type: "offline",
     prompt: "consent"
