@@ -8,7 +8,7 @@ const initialState = {
 }
 
 export const networkStatusSlice = createAppSlice({
-  name: "menus",
+  name: "network",
   initialState,
   reducers: (create) => ({
     setServerOnline: create.reducer(
