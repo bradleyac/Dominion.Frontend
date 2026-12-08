@@ -7,6 +7,7 @@ export type ActiveGameState = {
   gameState: GameState;
   status: "idle" | "loading" | "failed";
   selectedCards: (number | string)[];
+  selectedOptions: number[];
   categorizedCards: Record<string, string[]>;
   arrangedCards: CardInstance[];
 };
@@ -22,6 +23,7 @@ export type GameState = {
   me: FullPlayerState;
   opponents: PartialPlayerState[];
   playerIds: string[];
+  costReduction: number
 };
 
 export type GameResult = {
@@ -54,7 +56,7 @@ export type CardPileState = {
 };
 
 export type PlayerChoice = {
-  $type: "select" | "arrange" | "categorize" | "react";
+  $type: "select" | "arrange" | "categorize" | "effect" | "react";
   id: string;
   prompt: string;
   isForced: boolean;
@@ -76,6 +78,19 @@ export type PlayerCategorizeChoice = PlayerChoice & {
   categories: string[];
   defaultCategory: string;
 };
+
+export type PlayerEffectChoice = PlayerChoice & {
+  $type: "effect";
+  minCount: number;
+  maxCount: number;
+  cardId: number;
+  options: CardEffectOption[]
+}
+
+export type CardEffectOption = {
+  index: number;
+  prompt: string;
+}
 
 export type PlayerReactChoice = PlayerChoice & {
   $type: "react";
@@ -155,9 +170,11 @@ const initialState: ActiveGameState = {
     },
     opponents: [],
     playerIds: [],
+    costReduction: 0,
   },
   status: "idle",
   selectedCards: [],
+  selectedOptions: [],
   categorizedCards: {},
   arrangedCards: [],
 };
@@ -191,6 +208,16 @@ export const gameSlice = createAppSlice({
         }
       },
     ),
+    toggleOption: create.reducer(
+      (state, action: PayloadAction<number>) => {
+        const option = action.payload;
+        if (state.selectedOptions.includes(option)) {
+          state.selectedOptions = state.selectedOptions.filter((o) => o !== option);
+        } else {
+          state.selectedOptions = [...state.selectedOptions, option];
+        }
+      },
+    ),
     cardCategorized: create.reducer(
       (state, action: PayloadAction<CardCategorizations>) => {
         state.categorizedCards = groupByCategory(action.payload);
@@ -215,6 +242,7 @@ export const gameSlice = createAppSlice({
         action.payload.me.activeChoice.id
       ) {
         state.selectedCards = [];
+        state.selectedOptions = [];
         state.categorizedCards = {};
         state.arrangedCards = [];
       }
@@ -273,6 +301,7 @@ export const gameSlice = createAppSlice({
       ),
     selectActiveChoice: (state) => state.gameState.me.activeChoice,
     selectSelectedCards: (state) => state.selectedCards,
+    selectSelectedOptions: (state) => state.selectedOptions,
     selectChoiceSatisfied: (state) => {
       if (!state.gameState.me.activeChoice) {
         return false;
@@ -291,12 +320,21 @@ export const gameSlice = createAppSlice({
         return true;
       } else if (state.gameState.me.activeChoice.$type === "react") {
         return state.selectedCards.length === 1;
+      } else if (state.gameState.me.activeChoice.$type === "effect") {
+        const { minCount, maxCount } = (
+          state.gameState.me.activeChoice as PlayerEffectChoice
+        );
+        const count = state.selectedOptions.length;
+        return (
+          count >= (minCount ?? 0) && count <= (maxCount ?? Number.MAX_VALUE)
+        );
       }
       return false;
     },
     selectCategorizations: (state) => state.categorizedCards,
     selectArrangedCards: (state) => state.arrangedCards,
     selectGameResult: (state) => state.gameState.gameResult,
+    selectCostReduction: (state) => state.gameState.costReduction,
   },
 });
 
@@ -307,6 +345,7 @@ export const selectNonDefaultKingdomCardIds = createSelector([selectKindgomCardI
 export const {
   updateState,
   toggleCard,
+  toggleOption,
   cardCategorized,
   cardsArranged,
   clearGame,
@@ -343,8 +382,10 @@ export const {
   selectCardClickAction,
   selectActiveChoice,
   selectSelectedCards,
+  selectSelectedOptions,
   selectChoiceSatisfied,
   selectCategorizations,
   selectArrangedCards,
   selectGameResult,
+  selectCostReduction
 } = gameSlice.selectors;

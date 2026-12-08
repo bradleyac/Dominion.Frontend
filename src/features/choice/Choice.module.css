@@ -1,6 +1,6 @@
 .choice {
-  display: grid;
-  grid-template: "prompt" auto "actions" 1fr / 1fr;
+  display: flex;
+  flex-direction: column;
   gap: 1rem;
   place-items: center;
   background-color: var(--lighter-background);
@@ -11,12 +11,7 @@
   border: var(--layout-border);
 }
 
-.prompt {
-  grid-area: prompt;
-}
-
 .actions {
-  grid-area: actions;
   display: flex;
   flex-direction: row;
   gap: 1rem;

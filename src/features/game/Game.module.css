@@ -127,25 +127,20 @@
   grid-auto-rows: max-content;
   background-color: var(--lighter-background);
   border-radius: 0 0 .25rem .25rem;
-}
-
-.choicesTop {
-  display: grid;
+  min-width: 30rem;
+  padding: 1rem;
   place-items: center;
-  padding: .5rem;
+  place-content: center;
 
   &:empty {
     display: none;
   }
 }
 
-.choicesBottom {
-  padding: 1rem;
-  background-color: var(--lighter-background);
-  border-radius: 0 0 .25rem .25rem;
-  place-items: center;
-  place-content: center;
+.choicesOverlapped {
   display: grid;
+  place-items: center;
+  padding: .5rem;
 
   &:empty {
     display: none;

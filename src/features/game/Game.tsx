@@ -12,6 +12,7 @@ import { isTouchDevice } from "../../app/utils";
 import { Arrange } from "../choice/Arrange";
 import { Categorize } from "../choice/Categorize";
 import { Choice } from "../choice/Choice";
+import { Effect } from "../choice/Effect";
 import { React } from "../choice/React";
 import { GameControls } from "../gameControls/GameControls";
 import { selectTrayOpen, setTrayOpen } from "../menus/menusSlice";
@@ -100,16 +101,16 @@ export const Game = ({
 
           {activeChoice && <PersistentModal key={activeChoice.id}>
             <div className={styles.choices}>
-              <div className={styles.choicesTop}>
-                <Reveal />
-                <PrivateReveal />
-                <Arrange />
-                <Categorize />
-                <React />
-              </div>
-              <div className={styles.choicesBottom}>
-                <Choice />
-              </div>
+              <Choice>
+                <div className={styles.choicesOverlapped}>
+                  <Reveal />
+                  <PrivateReveal />
+                  <Arrange />
+                  <Categorize />
+                  <React />
+                  <Effect />
+                </div>
+              </Choice>
             </div>
           </PersistentModal>}
 

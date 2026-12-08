@@ -6,18 +6,20 @@ export function useDynamicCardWidth(divisor = 1.7) {
   const [height, setHeight] = useState<number>(0);
 
   useLayoutEffect(() => {
-    const element = boxRef.current;
-    if (!element) return;
+    const rect = boxRef.current?.getBoundingClientRect();
+    if (!rect) return;
 
-    const observer = new ResizeObserver((entries) => {
-      for (const entry of entries) {
-        const borderBoxHeight = entry.borderBoxSize?.[0]?.blockSize;
-        setHeight(borderBoxHeight ?? entry.contentRect.height);
-      }
-    });
+    setHeight(rect.height);
 
-    observer.observe(element);
-    return () => observer.disconnect();
+    // const observer = new ResizeObserver((entries) => {
+    //   for (const entry of entries) {
+    //     const borderBoxHeight = entry.borderBoxSize?.[0]?.blockSize;
+    //     setHeight(borderBoxHeight ?? entry.contentRect.height);
+    //   }
+    // });
+
+    // observer.observe(element);
+    // return () => observer.disconnect();
   }, []);
 
   const cardWidthStyle = {

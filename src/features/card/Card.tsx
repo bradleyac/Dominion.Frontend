@@ -1,18 +1,19 @@
 import { JSX, useContext } from "react";
-import { ActionType, CardZone } from "./cards";
-import styles from "./Card.module.css";
+import { useDrag } from "react-dnd";
+import { useAppDispatch, useAppSelector } from "../../app/hooks";
+import { SignalrContext } from "../../app/signalrContext";
+import { ItemTypes } from "../dnd/types";
+import { GameContext } from "../game/gameContext";
 import {
   CardInstance,
   selectCardClickAction,
+  selectCostReduction,
   toggleCard,
 } from "../game/gameSlice";
-import { useAppDispatch, useAppSelector } from "../../app/hooks";
-import { selectCardById } from "./cardsSlice";
-import { SignalrContext } from "../../app/signalrContext";
-import { GameContext } from "../game/gameContext";
-import { useDrag } from "react-dnd";
-import { ItemTypes } from "../dnd/types";
 import { ReactiveCount } from "../reactiveCount/ReactiveCount";
+import styles from "./Card.module.css";
+import { ActionType, CardZone } from "./cards";
+import { selectCardById } from "./cardsSlice";
 
 export const Card = ({
   cardId,
@@ -35,10 +36,12 @@ export const Card = ({
   const cardData = useAppSelector((state) =>
     selectCardById(state.cards, cardId),
   );
+  const costReduction = useAppSelector(selectCostReduction);
   const clickAction = useAppSelector((state) =>
     selectCardClickAction(state, cardData, zone, cardInstanceId),
   );
   const highlightClass = selectable ? getHighlightClass(clickAction) : "";
+  const effectiveCost = Math.max(0, cardData.cost - costReduction);
 
   function onClick(e: any) {
     e.stopPropagation();
@@ -77,9 +80,10 @@ export const Card = ({
         style={{ backgroundImage: `url(${cardData.imgSrc})` }}
         onClick={onClick}
       >
+        <div className={`${styles.cost} ${effectiveCost < cardData.cost ? styles.cheap : (effectiveCost > cardData.cost && styles.expensive)}`}><ReactiveCount count={effectiveCost} /></div>
         {isCompact && (
-          <div className={styles.cardBottom} style={{ backgroundImage: `url(${cardData.imgSrc})` }} />)}
-
+          <div className={styles.cardBottom} style={{ backgroundImage: `url(${cardData.imgSrc})` }} />
+        )}
         {count !== undefined && (zone === "Supply" || count > 1) && (
           <div className={styles.remaining}><ReactiveCount count={count} /></div>
         )}

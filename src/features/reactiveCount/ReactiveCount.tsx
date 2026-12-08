@@ -37,6 +37,6 @@ export const ReactiveCount = ({ count }: { count: number }) => {
   }, [count])
 
   return (
-    <span ref={counterRef}>{count}</span>
+    <span style={{ color: "var(--color)" }} ref={counterRef}>{count}</span>
   );
 }

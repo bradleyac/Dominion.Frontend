@@ -11,10 +11,10 @@
   text-box-edge: cap alphabetic;
 
   &.open span {
-    transform: translateY(0.1em);
+    transform: translateY(0.2em);
   }
 
   span {
-    transform: translateY(-0.1em) rotate(180deg);
+    transform: translateY(-0.2em) rotate(180deg);
   }
 }

@@ -1,0 +1,39 @@
+.effect {
+  place-content: center;
+  place-items: center;
+  justify-self: center;
+  z-index: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 11rem;
+}
+
+.options {
+  justify-content: center;
+  align-content: center;
+  justify-items: center;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  position: relative;
+  padding: 0.125rem;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+.selectable {
+  box-shadow:
+    0 0 var(--highlight-blur-radius) var(--highlight-radius) #64b4ff;
+}
+
+.selected {
+  box-shadow:
+    0 0 var(--highlight-blur-radius) var(--highlight-radius) oklch(85.45% 0.25 100);
+}

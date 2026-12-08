@@ -5,6 +5,7 @@
   justify-self: center;
   z-index: 1;
   overflow: hidden;
+  min-height: 13rem;
 }
 
 .cards {

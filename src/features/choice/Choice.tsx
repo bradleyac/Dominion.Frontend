@@ -1,4 +1,4 @@
-import { JSX, useContext, useEffect } from "react";
+import { JSX, PropsWithChildren, useContext, useEffect } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { SignalrContext } from "../../app/signalrContext";
 import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
@@ -13,14 +13,16 @@ import {
   selectCurrentPlayer,
   selectMyPlayerId,
   selectSelectedCards,
+  selectSelectedOptions,
 } from "../game/gameSlice";
 import styles from "./Choice.module.css";
 
-export const Choice = (): JSX.Element => {
+export const Choice = ({ children }: PropsWithChildren): JSX.Element => {
   const { gameId } = useContext(GameContext);
   const signalrConnector = useContext(SignalrContext);
   const filterSatisfied = useAppSelector(selectChoiceSatisfied);
   const selectedCards = useAppSelector(selectSelectedCards);
+  const selectedOptions = useAppSelector(selectSelectedOptions);
   const categorizedCards = useAppSelector(selectCategorizations);
   const arrangedCards = useAppSelector(selectArrangedCards);
   const activeChoice = useAppSelector(selectActiveChoice);
@@ -68,9 +70,10 @@ export const Choice = (): JSX.Element => {
 
   return (
     <div ref={boxRef} style={cardWidthStyle} className={styles.choice}>
-      <div className={styles.prompt}>{activeChoice.prompt}</div>
+      <div>{activeChoice.prompt}</div>
+      {children}
       <div className={styles.actions}>
-        {filterSatisfied && activeChoice.$type === "select" && (
+        {activeChoice.$type === "select" && (
           <button
             disabled={!filterSatisfied}
             onClick={() =>
@@ -85,7 +88,7 @@ export const Choice = (): JSX.Element => {
             {selectedCards.length === 1 ? "" : "s"}
           </button>
         )}
-        {filterSatisfied && activeChoice.$type === "categorize" && (
+        {activeChoice.$type === "categorize" && (
           <button
             disabled={!filterSatisfied}
             onClick={() =>
@@ -99,7 +102,7 @@ export const Choice = (): JSX.Element => {
             Submit
           </button>
         )}
-        {filterSatisfied && activeChoice.$type === "arrange" && (
+        {activeChoice.$type === "arrange" && (
           <button
             disabled={!filterSatisfied}
             onClick={() =>
@@ -113,7 +116,7 @@ export const Choice = (): JSX.Element => {
             Submit
           </button>
         )}
-        {filterSatisfied && activeChoice.$type === "react" && (
+        {activeChoice.$type === "react" && (
           <button
             disabled={!filterSatisfied}
             onClick={() =>
@@ -121,6 +124,20 @@ export const Choice = (): JSX.Element => {
                 gameId,
                 activeChoice.id,
                 selectedCards,
+              )
+            }
+          >
+            Submit
+          </button>
+        )}
+        {activeChoice.$type === "effect" && (
+          <button
+            disabled={!filterSatisfied}
+            onClick={() =>
+              signalrConnector?.chooseOptions(
+                gameId,
+                activeChoice.id,
+                selectedOptions,
               )
             }
           >

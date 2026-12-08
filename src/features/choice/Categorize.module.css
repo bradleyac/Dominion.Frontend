@@ -7,6 +7,7 @@
   grid-template: "left default right" 1fr / auto auto auto;
   gap: .5rem;
   overflow: hidden;
+  min-height: 13rem;
 }
 
 .zone {

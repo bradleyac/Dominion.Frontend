@@ -130,6 +130,18 @@ export class SignalrConnector {
       );
     }
   };
+  public chooseOptions = async (
+    gameId: string,
+    choiceId: string,
+    selectedOptions: number[],
+  ) => {
+    await this.connection.invoke<any>(
+      "submitOptionChoicesAsync",
+      gameId,
+      choiceId,
+      selectedOptions,
+    );
+  }
   public categorizeCards = async (
     gameId: string,
     choiceId: string,

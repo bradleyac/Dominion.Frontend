@@ -21,7 +21,7 @@
 }
 
 .draggableFrame {
-  position: relative;
+  position: absolute;
   align-self: center;
   z-index: 1000;
   display: grid;
