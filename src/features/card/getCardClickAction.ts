@@ -79,6 +79,20 @@ export function getCardClickAction(
     }
   }
 
+  if (choice && choice.$type === "cardname") {
+    if (zone === "TempSelect") {
+      if (selectedCards.includes(card.id)) {
+        return "deselect";
+      } else if (selectedCards.length === 0) {
+        return "select";
+      } else {
+        return "none";
+      }
+    } else {
+      return "none";
+    }
+  }
+
   if (turnState.activePlayerId !== playerId) {
     return "none";
   }

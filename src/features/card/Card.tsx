@@ -84,7 +84,7 @@ export const Card = ({
         {isCompact && (
           <div className={styles.cardBottom} style={{ backgroundImage: `url(${cardData.imgSrc})` }} />
         )}
-        {count !== undefined && (zone === "Supply" || count > 1) && (
+        {count !== undefined && (zone === "Supply" || zone === "Deck" || count > 1) && (
           <div className={styles.remaining}><ReactiveCount count={count} /></div>
         )}
       </div>

@@ -29,6 +29,7 @@
   border-radius: .25rem;
   box-shadow: 0 0 var(--shadow-depth) var(--shadow-color);
   max-width: 80%;
+  pointer-events: auto;
 
   &.hidden {
     box-shadow: none;

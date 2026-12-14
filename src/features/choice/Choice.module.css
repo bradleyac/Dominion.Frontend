@@ -5,7 +5,7 @@
   place-items: center;
   background-color: var(--lighter-background);
   z-index: 10;
-  width: max-content;
+  width: fit-content;
   height: max-content;
   position: relative;
   border: var(--layout-border);

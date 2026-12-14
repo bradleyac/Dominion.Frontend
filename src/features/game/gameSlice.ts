@@ -56,7 +56,7 @@ export type CardPileState = {
 };
 
 export type PlayerChoice = {
-  $type: "select" | "arrange" | "categorize" | "effect" | "react";
+  $type: "select" | "arrange" | "categorize" | "effect" | "react" | "cardname";
   id: string;
   prompt: string;
   isForced: boolean;
@@ -69,7 +69,7 @@ export type PlayerSelectChoice = PlayerChoice & {
 
 export type PlayerArrangeChoice = PlayerChoice & {
   $type: "arrange";
-  cards: CardInstance[];
+  zoneToArrange: CardZone;
 };
 
 export type PlayerCategorizeChoice = PlayerChoice & {
@@ -85,6 +85,10 @@ export type PlayerEffectChoice = PlayerChoice & {
   maxCount: number;
   cardId: number;
   options: CardEffectOption[]
+}
+
+export type CardNameChoice = PlayerChoice & {
+  $type: "cardname";
 }
 
 export type CardEffectOption = {
@@ -328,6 +332,8 @@ export const gameSlice = createAppSlice({
         return (
           count >= (minCount ?? 0) && count <= (maxCount ?? Number.MAX_VALUE)
         );
+      } else if (state.gameState.me.activeChoice.$type === "cardname") {
+        return state.selectedCards.length === 1;
       }
       return false;
     },

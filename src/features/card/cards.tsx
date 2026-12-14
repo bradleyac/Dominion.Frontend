@@ -42,7 +42,7 @@ export type CardData = {
 };
 
 export const cards: EntityState<CardData, number> = {
-  ids: [...Array(34).map((_, index) => index + 1)],
+  ids: Array.from({ length: 63 }, (_, index) => index + 1),
   entities: {
     0: {
       id: 0,

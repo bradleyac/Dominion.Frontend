@@ -91,6 +91,17 @@ body {
   font-size: 16px;
 }
 
+#inner-portal-root {
+  height: 100dvh;
+  width: 100dvw;
+  display: flex;
+  position: absolute;
+  user-select: none;
+  pointer-events: none;
+  place-items: center;
+  place-content: center;
+}
+
 ::selection {
   background: inherit;
 }

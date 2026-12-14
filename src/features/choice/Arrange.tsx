@@ -11,16 +11,18 @@ import {
   selectActiveChoice,
   selectArrangedCards,
   selectPrivateReveal,
+  selectReveal,
 } from "../game/gameSlice";
 import styles from "./Arrange.module.css";
 
 export const Arrange = (): JSX.Element => {
   const choice = useAppSelector(selectActiveChoice);
-  const cards = useAppSelector(selectPrivateReveal);
+  const privateReveal = useAppSelector(selectPrivateReveal);
+  const reveal = useAppSelector(selectReveal);
   return (
     <>
       {choice && choice.$type === "arrange" && (
-        <ArrangeImpl choice={choice as PlayerArrangeChoice} cards={cards} />
+        <ArrangeImpl choice={choice as PlayerArrangeChoice} cards={(choice as PlayerArrangeChoice).zoneToArrange === 'Reveal' ? reveal : privateReveal} />
       )}
     </>
   );

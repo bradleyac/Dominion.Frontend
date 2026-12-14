@@ -144,6 +144,20 @@ export const Choice = ({ children }: PropsWithChildren): JSX.Element => {
             Submit
           </button>
         )}
+        {activeChoice.$type === "cardname" && (
+          <button
+            disabled={!filterSatisfied}
+            onClick={() =>
+              signalrConnector?.chooseCards(
+                gameId,
+                activeChoice.id,
+                selectedCards,
+              )
+            }
+          >
+            Submit
+          </button>
+        )}
         {!activeChoice.isForced && (
           <button
             onClick={() =>

@@ -43,11 +43,10 @@ if (container) {
           <HashRouter>
             <Routes>
               <Route index element={<Landing />} />
-              {/* <Route element={<Layout />}> */}
               <Route path="games" element={<GameList />} />
-              {/* </Route> */}
             </Routes>
           </HashRouter>
+          <div id="inner-portal-root" />
         </AuthProvider>
       </Provider >
     </StrictMode >

@@ -13,6 +13,7 @@ import { Arrange } from "../choice/Arrange";
 import { Categorize } from "../choice/Categorize";
 import { Choice } from "../choice/Choice";
 import { Effect } from "../choice/Effect";
+import { NameCard } from "../choice/NameCard";
 import { React } from "../choice/React";
 import { GameControls } from "../gameControls/GameControls";
 import { selectTrayOpen, setTrayOpen } from "../menus/menusSlice";
@@ -23,7 +24,7 @@ import { PlayArea } from "../playArea/PlayArea";
 import { Player } from "../player/Player";
 import { Resources } from "../resources/Resources";
 import { Result } from "../result/Result";
-import { PrivateReveal, Reveal } from "../reveal/Reveal";
+import { PrivateReveal, Reveal, Trash } from "../reveal/Reveal";
 import styles from "./Game.module.css";
 
 export const Game = ({
@@ -105,10 +106,12 @@ export const Game = ({
                 <div className={styles.choicesOverlapped}>
                   <Reveal />
                   <PrivateReveal />
+                  <Trash />
                   <Arrange />
                   <Categorize />
                   <React />
                   <Effect />
+                  <NameCard />
                 </div>
               </Choice>
             </div>
@@ -130,7 +133,7 @@ export const Game = ({
           }
         </GameContext>
       </DndProvider>
-    </div >
+    </div>
   );
 };
 

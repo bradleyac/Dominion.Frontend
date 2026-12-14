@@ -45,22 +45,24 @@ export const Modal = ({ showing, close, children }: PropsWithChildren<{ showing:
   if (!showing) {
     return;
   }
+  const portalRoot = document.getElementById("inner-portal-root");
 
   return (
-    createPortal(
+    portalRoot && createPortal(
       <div className={styles.modalOverlay} onClick={close}>
         {children}
       </div>,
-      document.getElementById("root")!,
+      portalRoot,
     ))
 }
 
 export const PersistentModal = ({ children }: PropsWithChildren<{}>) => {
+  const portalRoot = document.getElementById("inner-portal-root");
   return (
-    createPortal(
+    portalRoot && createPortal(
       <DraggableFrame>
         {children}
       </DraggableFrame>,
-      document.getElementById("root")!,
+      portalRoot,
     ))
 }

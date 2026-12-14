@@ -6,7 +6,7 @@ const cardsAdapter = createEntityAdapter<CardData>();
 
 export const cardsSlice = createAppSlice({
   name: "cards",
-  initialState: Object.assign({}, cards, { status: "idle" }),
+  initialState: Object.assign({}, cards),
   reducers: {},
 });
 

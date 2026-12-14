@@ -1,14 +1,14 @@
 .reveal {
   display: grid;
   grid-template: "title" auto "cards" 1fr / 1fr;
-  align-self: end;
-  justify-self: center;
+  place-self: center;
   gap: .25rem;
-  align-items: center;
-  justify-items: center;
+  place-items: center;
+  place-content: center;
   z-index: 1;
   overflow: hidden;
   min-height: 13rem;
+  width: 100%;
 }
 
 .revealedCards {
