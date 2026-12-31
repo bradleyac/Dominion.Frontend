@@ -9,6 +9,26 @@
   gap: 1rem;
   min-height: 11rem;
   padding: 2px;
+
+  input {
+    user-select: text;
+  }
+
+  ::selection {
+    background: oklch(.8 .1 240);
+  }
+}
+
+@property --top-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --bottom-fade {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
 }
 
 .filteredCards {
@@ -19,8 +39,50 @@
   padding: 2px;
   overflow: hidden scroll;
   height: 15rem;
+
+  mask-image: linear-gradient(to bottom,
+      transparent 0px,
+      black var(--top-fade),
+      black calc(100% - var(--bottom-fade)),
+      transparent 100%);
+
+  animation:
+    top-fade-in linear both,
+    bottom-fade-out linear both;
+  animation-timeline: scroll(self y);
+  animation-range:
+    0px 32px,
+    calc(100% - 32px) 100%;
 }
 
-input {
-  user-select: text;
+
+@keyframes top-fade-in {
+  from {
+    --top-fade: 0px;
+  }
+
+  to {
+    --top-fade: 32px;
+  }
+}
+
+@keyframes bottom-fade-out {
+  from {
+    --bottom-fade: 32px;
+  }
+
+  to {
+    --bottom-fade: 0px;
+  }
+}
+
+.selectedCards {
+  display: flex;
+  gap: .5rem;
+  overflow: scroll;
+  padding: 2px;
+  width: 100%;
+  place-items: center;
+  place-content: center;
+  min-height: calc(var(--card-width) * (93 / 59) + 4px);
 }

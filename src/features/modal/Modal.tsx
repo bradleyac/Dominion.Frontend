@@ -1,9 +1,10 @@
-import { PropsWithChildren, useState } from "react";
+import { PropsWithChildren } from "react";
 import { createPortal } from "react-dom";
 import { DraggableFrame } from "../draggableFrame/DraggableFrame";
 import styles from "./Modal.module.css";
+import { ModalProvider, useModal } from "./ModalContext";
 
-export type IconType = "Kingdom" | "History" | "Info" | "Leave" | "Undo" | "EndTurn" | "EndPhase" | "Coins" | "Coffers" | "Actions" | "Villagers" | "Buys" | "Cleanup" | "Ellipsis" | "Triangle" | "Eye";
+export type IconType = "Kingdom" | "History" | "Info" | "Leave" | "Undo" | "EndTurn" | "EndPhase" | "Coins" | "Coffers" | "Actions" | "Villagers" | "Buys" | "Cleanup" | "Ellipsis" | "Triangle" | "Eye" | "Add";
 
 export const ToggleableIconButton = ({ icon, title, toggled, onClick, animation }: { icon: IconType, title: string, toggled: boolean, onClick: () => void, animation: "flip" | "rotate" }) => {
   const rotateClass = animation === "flip" ? styles.flip : styles.rotate;
@@ -28,13 +29,19 @@ export const Icon = ({ icon, title }: { icon: IconType, title: string }) => {
   );
 }
 
-export const ModalButton = ({ text, icon, title, children }: PropsWithChildren<{ text?: string, icon?: IconType, title: string }>) => {
-  const [showModal, setShowModal] = useState(false);
+export const ModalButton = ({ ...props }: PropsWithChildren<{ text?: string, icon?: IconType, title: string }>) => {
+  return <ModalProvider>
+    <ModalButtonImpl {...props} />
+  </ModalProvider>
+}
+
+const ModalButtonImpl = ({ text, icon, title, children }: PropsWithChildren<{ text?: string, icon?: IconType, title: string }>) => {
+  const { open, setOpen } = useModal();
   return (
     <>
-      {icon ? <IconButton icon={icon} lit={false} title={title} onClick={() => setShowModal(true)} />
-        : <button title={title} onClick={() => setShowModal(true)}>{text ?? ""}</button>}
-      <Modal showing={showModal} close={() => setShowModal(false)}>
+      {icon ? <IconButton icon={icon} lit={false} title={title} onClick={() => setOpen(true)} />
+        : <button title={title} onClick={() => setOpen(true)}>{text ?? ""}</button>}
+      <Modal showing={open} close={() => setOpen(false)}>
         {children}
       </Modal>
     </>

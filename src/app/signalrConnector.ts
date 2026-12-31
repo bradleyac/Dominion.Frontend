@@ -5,6 +5,7 @@ import {
 } from "@microsoft/signalr";
 import { CardInstance, GameState } from "../features/game/gameSlice";
 import { Game } from "../features/gameList/GameList";
+import GameOptions from "./gameOptions";
 
 const URL = import.meta.env.VITE_SERVER_URL;
 
@@ -65,8 +66,8 @@ export class SignalrConnector {
   public listGames = async (): Promise<Game[]> => {
     return await this.connection.invoke("getAllGamesAsync");
   };
-  public createGame = async (): Promise<{ gameId: string }> => {
-    const gameId = await this.connection.invoke<string>("createGameAsync");
+  public createGame = async (options?: GameOptions): Promise<{ gameId: string }> => {
+    const gameId = await this.connection.invoke<string>("createGameAsync", options);
     return { gameId };
   };
   public joinGame = async (gameId: string): Promise<boolean> => {

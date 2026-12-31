@@ -12,7 +12,9 @@ p {
   margin: 0;
 }
 
-button {
+button,
+input[type=button],
+input[type=submit] {
   font-family: inherit;
   background-color: var(--button-bg-color);
   color: var(--button-color);
@@ -42,6 +44,11 @@ body {
   --bg: radial-gradient(ellipse at center, var(--bg-start), var(--bg-end), var(--bg-end));
   background-image: var(--bg);
   background-color: var(--bg-end);
+}
+
+h1,
+h2 {
+  margin: 0;
 }
 
 ::backdrop {

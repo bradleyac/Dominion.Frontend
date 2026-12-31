@@ -36,7 +36,7 @@ export const Card = ({
   const cardData = useAppSelector((state) =>
     selectCardById(state.cards, cardId),
   );
-  const costReduction = useAppSelector(selectCostReduction);
+  const costReduction = useAppSelector(state => selectCostReduction(state, cardData));
   const clickAction = useAppSelector((state) =>
     selectCardClickAction(state, cardData, zone, cardInstanceId),
   );
@@ -71,12 +71,12 @@ export const Card = ({
     }
   }
 
-  const comnpactClass = isCompact ? styles.compact : "";
+  const compactClass = isCompact ? styles.compact : "";
 
   return (
     <div className={`${styles.cardFrame}`}>
       <div
-        className={`${styles.card} ${styles.cardFront} ${highlightClass} ${comnpactClass}`}
+        className={`${styles.card} ${styles.cardFront} ${highlightClass} ${compactClass}`}
         style={{ backgroundImage: `url(${cardData.imgSrc})` }}
         onClick={onClick}
       >

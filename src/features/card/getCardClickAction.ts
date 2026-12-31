@@ -2,7 +2,7 @@ import {
   ActiveGameState,
   PlayerChoice,
   PlayerResources,
-  PlayerSelectChoice,
+  PlayerSelectChoice
 } from "../game/gameSlice";
 import { ActionType, CardData, CardZone } from "./cards";
 
@@ -13,11 +13,14 @@ export function getCardClickAction(
   zone: CardZone,
   resources: PlayerResources,
   selectedCards: (number | string)[],
+  costReduction: number,
+  buyRestrictions: number[],
+  playThenBuyRestrictions: number[],
   cardInstanceId?: string,
   choice?: PlayerChoice,
 ): ActionType {
   const { turnState } = state.gameState!;
-  const effectiveCost = Math.max(0, card.cost - state.gameState.costReduction);
+  const effectiveCost = Math.max(0, card.cost - costReduction);
   if (choice && choice.$type === "select") {
     const filter = (choice as PlayerSelectChoice).filter;
 
@@ -41,8 +44,8 @@ export function getCardClickAction(
     }
 
     if (
-      filter?.from === zone &&
-      card.id !== (filter?.notId ?? Number.MAX_VALUE) &&
+      filter.from === zone &&
+      !filter.notIds?.includes(card.id) &&
       (!filter.cardId || card.id === filter.cardId) &&
       (!filter.types ||
         card.types.filter((c) => filter.types!.includes(c)).length > 0) &&
@@ -79,11 +82,11 @@ export function getCardClickAction(
     }
   }
 
-  if (choice && choice.$type === "cardname") {
+  if (choice && choice.$type === "cardname" || state.gameState.gameId == "") {
     if (zone === "TempSelect") {
       if (selectedCards.includes(card.id)) {
         return "deselect";
-      } else if (selectedCards.length === 0) {
+      } else if (selectedCards.length === 0 || (state.gameState.gameId == "" && selectedCards.length < 10)) {
         return "select";
       } else {
         return "none";
@@ -108,8 +111,13 @@ export function getCardClickAction(
         case "Supply":
           return resources.buys > 0 &&
             state.gameState!.kingdomState.supply.find(
-              (cps) => cps.cardId === card.id && cps.count > 0,
-            ) ? (effectiveCost <= resources.coins ? "buy" : effectiveCost <= resources.coins + state.gameState.me.playAllTreasuresValue ? "playThenBuy" : "none") : "none";
+              (cps) => cps.cardId === card.id && cps.count > 0 && !buyRestrictions.includes(cps.cardId)
+            ) ? (effectiveCost <= resources.coins
+              ? "buy"
+              : effectiveCost <= resources.coins + state.gameState.me.playAllTreasuresValue && !playThenBuyRestrictions.includes(card.id)
+                ? "playThenBuy"
+                : "none")
+            : "none";
         default:
           return "none";
       }
@@ -121,8 +129,8 @@ export function getCardClickAction(
         case "Supply":
           return resources.buys > 0 &&
             state.gameState!.kingdomState.supply.find(
-              (cps) => cps.cardId === card.id && cps.count > 0,
-            ) ? (effectiveCost <= resources.coins ? "buy" : effectiveCost <= resources.coins + state.gameState.me.playAllTreasuresValue ? "playThenBuy" : "none") : "none";
+              (cps) => cps.cardId === card.id && cps.count > 0 && !buyRestrictions.includes(cps.cardId)
+            ) ? (effectiveCost <= resources.coins ? "buy" : effectiveCost <= resources.coins + state.gameState.me.playAllTreasuresValue && !playThenBuyRestrictions.includes(card.id) ? "playThenBuy" : "none") : "none";
         default:
           return "none";
       }
@@ -133,7 +141,7 @@ export function getCardClickAction(
           return resources.buys > 0 &&
             effectiveCost <= resources.coins &&
             state.gameState!.kingdomState.supply.find(
-              (cps) => cps.cardId === card.id && cps.count > 0,
+              (cps) => cps.cardId === card.id && cps.count > 0 && !buyRestrictions.includes(cps.cardId)
             )
             ? "buy"
             : "none";

@@ -1,5 +1,6 @@
 import { JSX, PropsWithChildren, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import GameOptions from "../../app/gameOptions";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { SignalrContext } from "../../app/signalrContext";
 import { useSignalr } from "../../app/useSignalr";
@@ -8,8 +9,10 @@ import {
   selectPlayerId,
 } from "../auth/authSlice";
 import { Game } from "../game/Game";
-import { clearGame, updateState } from "../game/gameSlice";
+import { clearGame, selectSelectedCards, updateState } from "../game/gameSlice";
+import { ModalButton } from "../modal/Modal";
 import styles from "./GameList.module.css";
+import { NewGameConfiguration } from "./NewGameConfiguration";
 
 export type Game = {
   activePlayerId?: string;
@@ -123,11 +126,11 @@ export const GameList = (): JSX.Element => {
     }
   }
 
-  async function createGame() {
+  async function createGame(options?: GameOptions) {
     if (!ready) {
       return;
     }
-    const { gameId } = await signalr.current!.createGame();
+    const { gameId } = await signalr.current!.createGame(options);
     setGameId(gameId);
     console.log({ gameId });
   }
@@ -222,10 +225,24 @@ const GameListing = ({
 const NewGameListing = ({
   createGame,
 }: {
-  createGame: () => void;
-}): JSX.Element => <div className={styles.emptyListing}>
-    <button title="New Game" className={`${styles.enter} icon iconAdd`} onClick={createGame}></button>
+  createGame: (options?: GameOptions) => void;
+}): JSX.Element => {
+  const selectedCards = useAppSelector(selectSelectedCards);
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+
+    const formData = new FormData(e.currentTarget);
+    const usePlatAndCols = formData.get('usePlatAndCols');
+
+    createGame({ usePlatinumAndColonies: usePlatAndCols !== null, guaranteedCards: selectedCards as number[] });
+  }
+
+  return <div className={styles.emptyListing}>
+    <ModalButton title="New Game" icon="Add">
+      <NewGameConfiguration createGame={createGame} />
+    </ModalButton>
   </div>
+}
 
 const PlayerEntry = ({
   children,

@@ -1,6 +1,7 @@
-import { JSX, useEffect, useRef, useState } from "react";
+import { JSX, useEffect, useMemo, useRef, useState } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { Card } from "../card/Card";
+import { gridAreaMap } from "../card/cards";
 import { selectCards } from "../card/cardsSlice";
 import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { selectActiveChoice, selectSelectedCards } from "../game/gameSlice";
@@ -17,23 +18,23 @@ export const NameCard = (): JSX.Element => {
   );
 };
 
-export const NameCardImpl = (): JSX.Element => {
-  const { boxRef, cardWidthStyle } = useDynamicCardWidth(5);
+export const NameCardImpl = ({ includeDefaults = true }: { includeDefaults?: boolean }): JSX.Element => {
+  const { boxRef, cardWidthStyle } = useDynamicCardWidth(2.5);
   const cards = useAppSelector(state => selectCards(state.cards));
+  const sortedCards = useMemo(() => cards.filter(c => includeDefaults ? true : gridAreaMap[c.id] === undefined).sort((a, b) => a.name.localeCompare(b.name)), [includeDefaults]);
   const selected = useAppSelector(selectSelectedCards);
   const [filter, setFilter] = useState("");
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [filtered, setFiltered] = useState(cards);
+  const [filtered, setFiltered] = useState(sortedCards);
 
   useEffect(() => {
-    console.log(filter);
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
     }
     let canceled = false;
     timeoutRef.current = setTimeout(() => {
       if (!canceled) {
-        setFiltered(cards.filter(c => c.name.toLowerCase().includes(filter.toLowerCase())));
+        setFiltered(sortedCards.filter(c => c.name.toLowerCase().includes(filter.toLowerCase())));
         timeoutRef.current = null;
       }
     }, 300)
@@ -44,13 +45,15 @@ export const NameCardImpl = (): JSX.Element => {
     <div ref={boxRef} style={cardWidthStyle} className={styles.effect}>
       <input type="text" value={filter} onChange={e => setFilter(e.target.value)} />
       <div className={styles.filteredCards}>
-        {filtered.map((card, i) => (
-          <Card key={i} cardId={card?.id} zone="TempSelect" isCompact={true} />
+        {filtered.map((card, index) => (
+          <Card key={index} cardId={card?.id} zone="TempSelect" isCompact={true} />
         ))}
       </div>
-      {selected.length === 1 && (
-        <Card key={selected[0]} cardId={selected[0] as number} zone="TempSelect" isCompact={false} />
-      )}
+      <div className={styles.selectedCards}>
+        {selected.map((cardId, index) =>
+          <Card key={index} cardId={cardId as number} zone="TempSelect" isCompact={false} />
+        )}
+      </div>
     </div>
   );
 };

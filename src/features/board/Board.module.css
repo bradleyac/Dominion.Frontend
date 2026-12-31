@@ -24,7 +24,7 @@
   height: 100%;
   grid-area: defaults;
   display: grid;
-  grid-template: "province gold" min-content "duchy silver" min-content "estate copper" min-content "curse ." min-content / var(--card-width) var(--card-width);
+  grid-template: "colony platinum" min-content "province gold" min-content "duchy silver" min-content "estate copper" min-content "curse ." min-content / var(--card-width) var(--card-width);
   gap: .30rem;
   align-self: start;
   justify-self: end;
@@ -40,32 +40,4 @@
   gap: .30rem;
   align-self: start;
   justify-self: end;
-}
-
-@container board (max-aspect-ratio: 1.2) {
-  .board {
-    grid-template: "defaults" max-content "nonDefaults" min-content / 1fr
-  }
-
-  .defaults {
-    display: grid;
-    grid-template: "curse estate duchy province copper silver gold" min-content / var(--card-width) var(--card-width) var(--card-width) var(--card-width) var(--card-width) var(--card-width) var(--card-width);
-    place-self: end;
-  }
-
-  .nonDefaults {
-    place-self: end;
-  }
-}
-
-@container board (max-aspect-ratio: .8) {
-  .defaults {
-    display: grid;
-    grid-template: "curse estate duchy province" min-content ". copper silver gold" min-content / var(--card-width) var(--card-width) var(--card-width) var(--card-width);
-    justify-self: end;
-  }
-
-  .nonDefaults {
-    place-self: end;
-  }
 }

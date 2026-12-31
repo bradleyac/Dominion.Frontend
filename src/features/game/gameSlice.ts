@@ -1,6 +1,6 @@
 import { createSelector, type PayloadAction } from "@reduxjs/toolkit";
 import { createAppSlice } from "../../app/createAppSlice";
-import { CardData, CardFilter, CardZone } from "../card/cards";
+import { CardData, CardFilter, CardType, CardZone } from "../card/cards";
 import { getCardClickAction } from "../card/getCardClickAction";
 
 export type ActiveGameState = {
@@ -23,8 +23,15 @@ export type GameState = {
   me: FullPlayerState;
   opponents: PartialPlayerState[];
   playerIds: string[];
-  costReduction: number
+  costReductions: CostReduction[];
+  buyRestrictions: number[];
+  playThenBuyRestrictions: number[];
 };
+
+export type CostReduction = {
+  cardTypes: CardType[];
+  amount: number;
+}
 
 export type GameResult = {
   winners: string[];
@@ -128,6 +135,7 @@ export type PartialPlayerState = {
 export type CardInstance = {
   instanceId: string;
   cardId: number;
+  ownerId: string;
   location: CardZone;
 };
 
@@ -174,7 +182,9 @@ const initialState: ActiveGameState = {
     },
     opponents: [],
     playerIds: [],
-    costReduction: 0,
+    costReductions: [],
+    buyRestrictions: [],
+    playThenBuyRestrictions: [],
   },
   status: "idle",
   selectedCards: [],
@@ -211,6 +221,11 @@ export const gameSlice = createAppSlice({
           state.selectedCards = [...state.selectedCards, card];
         }
       },
+    ),
+    clearSelectedCards: create.reducer(
+      (state) => {
+        state.selectedCards = [];
+      }
     ),
     toggleOption: create.reducer(
       (state, action: PayloadAction<number>) => {
@@ -300,6 +315,9 @@ export const gameSlice = createAppSlice({
         zone,
         state.gameState.me.resources,
         state.selectedCards,
+        selectCostReduction.unwrapped(state, card),
+        state.gameState.buyRestrictions,
+        state.gameState.playThenBuyRestrictions,
         cardInstanceId,
         state.gameState.me.activeChoice,
       ),
@@ -340,9 +358,15 @@ export const gameSlice = createAppSlice({
     selectCategorizations: (state) => state.categorizedCards,
     selectArrangedCards: (state) => state.arrangedCards,
     selectGameResult: (state) => state.gameState.gameResult,
-    selectCostReduction: (state) => state.gameState.costReduction,
+    selectCostReduction: (state, card: CardData) => state.gameState.costReductions
+      .filter(cr => intersect(cr.cardTypes, card.types).length > 0)
+      .reduce((acc, cr) => acc + cr.amount, 0),
   },
 });
+
+function intersect<T>(first: T[], second: T[]): T[] {
+  return first.filter(t => second.includes(t));
+}
 
 export const selectKindgomCardIds = createSelector([gameSlice.selectors.selectKingdomCards], cards => cards.map(pile => pile.cardId));
 export const selectNonDefaultKingdomCardIds = createSelector([selectKindgomCardIds], (ids) => ids.filter(id => ![5, 6, 7, 8, 9, 10, 11].includes(id)));
@@ -351,6 +375,7 @@ export const selectNonDefaultKingdomCardIds = createSelector([selectKindgomCardI
 export const {
   updateState,
   toggleCard,
+  clearSelectedCards,
   toggleOption,
   cardCategorized,
   cardsArranged,

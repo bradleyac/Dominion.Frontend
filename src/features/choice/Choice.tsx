@@ -4,6 +4,7 @@ import { SignalrContext } from "../../app/signalrContext";
 import { useDynamicCardWidth } from "../card/useDynamicCardWidth";
 import { GameContext } from "../game/gameContext";
 import {
+  PlayerReactChoice,
   PlayerSelectChoice,
   selectActiveChoice,
   selectActivePlayer,
@@ -44,10 +45,10 @@ export const Choice = ({ children }: PropsWithChildren): JSX.Element => {
     }
     else if (activeChoice?.$type === "react") {
       if (filterSatisfied) {
-        signalrConnector?.chooseCards(
+        signalrConnector?.chooseOptions(
           gameId,
           activeChoice.id,
-          selectedCards,
+          [(activeChoice as PlayerReactChoice).effectReferences.findIndex(er => selectedCards.includes(er.cardInstance.instanceId))],
         )
       }
     }
@@ -120,10 +121,10 @@ export const Choice = ({ children }: PropsWithChildren): JSX.Element => {
           <button
             disabled={!filterSatisfied}
             onClick={() =>
-              signalrConnector?.chooseCards(
+              signalrConnector?.chooseOptions(
                 gameId,
                 activeChoice.id,
-                selectedCards,
+                [(activeChoice as PlayerReactChoice).effectReferences.findIndex(er => selectedCards.includes(er.cardInstance.instanceId))]
               )
             }
           >
